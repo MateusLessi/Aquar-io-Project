@@ -21,6 +21,7 @@ export {
   type TooltipContent,
   type TrendLineProps,
 } from './components/Charts';
+export { BrandMark } from './components/BrandMark';
 export { Checkbox, type CheckboxProps } from './components/Checkbox';
 export { Chip, type ChipProps } from './components/Chip';
 export { ConfirmDialog, type ConfirmDialogProps } from './components/ConfirmDialog';

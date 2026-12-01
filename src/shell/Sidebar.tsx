@@ -1,7 +1,7 @@
 import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import { TabTrigger } from 'expo-router/ui';
 import { Plus, type LucideIcon } from 'lucide-react-native';
-import { Image, Pressable, ScrollView, StyleSheet, View, type PressableProps } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type PressableProps } from 'react-native';
 import { useEffect, useState } from 'react';
 import Animated, {
   FadeInUp,
@@ -14,6 +14,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  BrandMark,
   Button,
   DeepSurface,
   Text,
@@ -32,8 +33,6 @@ import { aquariumTab, aquariumTabs } from './aquarium/AquariumScreen';
 import type { Destination } from './destinations';
 import { NowCard } from './nav/NowCard';
 import { ProfileChip } from './nav/ProfileChip';
-
-const mascot = require('@/design-system/assets/mascot.png');
 
 type SidebarProps = {
   destinations: Destination[];
@@ -84,10 +83,10 @@ export function Sidebar({ destinations, onCreate }: SidebarProps) {
     >
       <DeepSurface radius="xl" sheen style={styles.panel}>
         <View style={styles.brand}>
-          <Image source={mascot} style={styles.mascot} accessibilityIgnoresInvertColors />
+          <BrandMark size={44} />
           <View>
-            <Text variant="title1" tone="onDeep">
-              Aquar.io
+            <Text variant="title1" tone="onDeep" accessibilityLabel="Aquar.io">
+              Aquar<Text style={{ color: colors.energy }}>.</Text>io
             </Text>
             <Text variant="footnote" tone="onDeepSecondary">
               Tudo importa.
@@ -305,7 +304,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.xs,
     paddingRight: spacing.lg,
   },
-  mascot: { width: 44, height: 44 },
   // Room above the first item for the active piece's upper curve.
   scroll: { flex: 1, marginTop: spacing.sm },
   scrollContent: { flexGrow: 1, paddingTop: NOTCH + spacing.xs },
