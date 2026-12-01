@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import Svg, {
+  Circle,
   ClipPath,
   Defs,
   Ellipse,
@@ -14,15 +15,12 @@ import Svg, {
 import { useSvgId } from '../theme/useSvgId';
 import { brand as b } from '../tokens/brand';
 
-/** The koi's shapes, in a 100 × 100 box (docs/design/brand/koi-paths.json). */
+/** The koi's shapes, in a 100 × 100 box (docs/design/brand/koi-paths.json): its tail is a ✓. */
 const KOI = {
-  tailFlow:
-    'M57.2 27 C55.6 19.5 58 12.5 64 8 C67.5 5.5 71.5 4.6 75.5 5.2 C70.5 8.6 66.4 13.8 63.6 20 C62.6 22.4 61.8 25 61.4 27.4 Z',
-  tailInner: 'M58.6 26.6 C58 20.5 60.6 14.6 65.4 10.6 C63.6 15.4 62.4 20.6 61.6 26.8 Z',
-  body: 'M50 79 C43.4 79 40.8 72.6 41.2 64.6 C41.6 56.6 44.6 49.4 48.4 42.4 C51.6 36.6 55 31.6 57.4 26.2 L61.6 27 C60.4 32.6 59.6 38.6 59.6 44.6 C59.6 51.4 61.2 57.6 60.4 65 C59.6 73 56.4 79 50 79 Z',
-  finLeft: 'M43.4 59.4 C37.6 58.4 33.6 61.6 32 67.2 C36.4 65.2 40 64 44 63.8 Z',
-  finRight: 'M58.4 59.4 C64.2 58.4 68.2 61.6 69.8 67.2 C65.4 65.2 61.8 64 57.8 63.8 Z',
-  dorsal: 'M51.6 45 C52.4 51 52 57 50.8 63',
+  tail: 'M53.4 55 C49.4 62 45 68.4 40 70 C33.6 72 26 63.6 19.2 55.2 C27.6 58.6 34.2 62.4 39.6 62.2 C43.8 62 46.8 58.6 49.4 54.4 Z',
+  body: 'M74.6 25.4 C79.8 25.2 82.2 30.4 80 35.8 C77 43.6 66.6 51.8 56.6 58 C53.4 60 50.2 60 50.2 56.8 C50.8 51.4 57.8 43.6 63.8 35.6 C67.6 30.2 70.2 25.6 74.6 25.4 Z',
+  finTop: 'M62.6 40.2 C57.6 36.6 53.2 38.4 51 42 C55.2 42 59.2 42.4 62.8 43.6 Z',
+  finBottom: 'M71.4 44.6 C73.8 49.4 73 53.6 69.8 55.8 C69.6 51.8 68.6 48.6 67.2 46.4 Z',
 } as const;
 
 /**
@@ -58,18 +56,19 @@ export function BrandMark({ size = 44, tile = true }: { size?: number; tile?: bo
             <Stop offset="0" stopColor={b.gloss} stopOpacity={0.3} />
             <Stop offset="1" stopColor={b.gloss} stopOpacity={0} />
           </LinearGradient>
-          <LinearGradient id={`${id}-body`} x1="0.3" y1="1" x2="0.7" y2="0">
+          <LinearGradient id={`${id}-body`} x1="0.9" y1="0.1" x2="0.1" y2="0.9">
             <Stop offset="0" stopColor={b.koiDeep} />
-            <Stop offset="0.5" stopColor={b.koiMid} />
+            <Stop offset="0.55" stopColor={b.koiMid} />
             <Stop offset="1" stopColor={b.koiLight} />
           </LinearGradient>
-          <LinearGradient id={`${id}-tail`} x1="0" y1="1" x2="1" y2="0">
-            <Stop offset="0" stopColor={b.tail} stopOpacity={0.95} />
-            <Stop offset="1" stopColor={b.tailFade} stopOpacity={0.25} />
-          </LinearGradient>
-          <LinearGradient id={`${id}-fin`} x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={`${id}-tail`} x1="1" y1="0" x2="0" y2="0.6">
             <Stop offset="0" stopColor={b.tail} />
-            <Stop offset="1" stopColor={b.finFade} stopOpacity={0.8} />
+            <Stop offset="0.55" stopColor={b.tailGold} />
+            <Stop offset="1" stopColor={b.tailFade} stopOpacity={0.35} />
+          </LinearGradient>
+          <LinearGradient id={`${id}-fin`} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor={b.finFade} stopOpacity={0.95} />
+            <Stop offset="1" stopColor={b.tailFade} stopOpacity={0.55} />
           </LinearGradient>
           <RadialGradient id={`${id}-shadow`} cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor={b.shade} stopOpacity={0.55} />
@@ -124,28 +123,13 @@ export function BrandMark({ size = 44, tile = true }: { size?: number; tile?: bo
             />
           </>
         ) : null}
-        <Ellipse
-          cx={54.5}
-          cy={58}
-          rx={13}
-          ry={25}
-          rotation={14}
-          origin="54.5, 58"
-          fill={u('shadow')}
-        />
-        <Path d={KOI.tailFlow} fill={u('tail')} />
-        <Path d={KOI.tailInner} fill={b.tail} opacity={0.75} />
-        <Path d={KOI.finLeft} fill={u('fin')} />
-        <Path d={KOI.finRight} fill={u('fin')} />
+        <Ellipse cx={60} cy={50} rx={10} ry={27} rotation={48} origin="60, 50" fill={u('shadow')} />
+        <Path d={KOI.tail} fill={u('tail')} />
+        <Path d={KOI.finTop} fill={u('fin')} />
+        <Path d={KOI.finBottom} fill={u('fin')} />
         <Path d={KOI.body} fill={u('body')} />
-        <Path
-          d={KOI.dorsal}
-          stroke={b.dorsal}
-          strokeOpacity={0.5}
-          strokeWidth={1.1}
-          fill="none"
-          strokeLinecap="round"
-        />
+        <Circle cx={73.6} cy={28.4} r={0.9} fill={b.eye} />
+        <Circle cx={78.4} cy={31.8} r={0.9} fill={b.eye} />
       </Svg>
     </View>
   );
