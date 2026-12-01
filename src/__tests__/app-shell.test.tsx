@@ -200,7 +200,7 @@ describe('App shell on tablets and desktop', () => {
 
   it('uses a sidebar with the same destinations', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    expect(screen.getByText('Aquar.io')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Aquar.io')).toBeOnTheScreen();
     expect(screen.getByRole('tab', { name: 'Início' })).toBeSelected();
     // The active item sits on a solid piece in the panel's color, so it uses the panel's text.
     expect(within(screen.getByRole('tab', { name: 'Início' })).getByText('Início')).toHaveStyle({
@@ -224,7 +224,7 @@ describe('App shell on tablets in portrait', () => {
   it('uses a navigation rail', async () => {
     await renderRouter(routes, { initialUrl: '/' });
     // The rail has no brand title, unlike the sidebar.
-    expect(screen.queryByText('Aquar.io')).toBeNull();
+    expect(screen.queryByLabelText('Aquar.io')).toBeNull();
     expect(screen.getByRole('tab', { name: 'Início' })).toBeSelected();
     expect(screen.getByRole('button', { name: 'Criar' })).toBeOnTheScreen();
 
