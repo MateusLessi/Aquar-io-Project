@@ -3,13 +3,14 @@
  * glass edges. Same drawing as the app icon (docs/design/brand/*.svg).
  */
 export const brand = {
-  koiDeep: '#FF4A0A',
-  koiMid: '#FF7A1F',
-  koiLight: '#FFB054',
-  tail: '#FF8A2B',
-  tailFade: '#FFC77A',
-  finFade: '#FFB866',
-  dorsal: '#FFD08A',
+  koiDeep: '#FF5A0E',
+  koiMid: '#FF7E22',
+  koiLight: '#FFA640',
+  tail: '#FF9A30',
+  tailGold: '#FFC24E',
+  tailFade: '#FFD98A',
+  finFade: '#FFB05A',
+  eye: '#3A1A06',
   shade: '#022A2E',
   waterLight: '#0C6A64',
   water: '#075056',

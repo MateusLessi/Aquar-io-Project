@@ -17,17 +17,18 @@
   <rect x="1.2" y="1.2" width="97.6" height="97.6" rx="21.5" fill="none" stroke="#A6F2DE" stroke-opacity="0.4" stroke-width="1.6"/>
   <rect x="3.6" y="3.6" width="92.8" height="92.8" rx="19.4" fill="none" stroke="#03302E" stroke-opacity="0.45" stroke-width="1.2"/>
 
+  
   <defs>
-    <linearGradient id="kbody" x1="0.3" y1="1" x2="0.7" y2="0"><stop offset="0" stop-color="#FF4A0A"/><stop offset="0.5" stop-color="#FF7A1F"/><stop offset="1" stop-color="#FFB054"/></linearGradient>
-    <linearGradient id="ktail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF8A2B" stop-opacity="0.95"/><stop offset="1" stop-color="#FFC77A" stop-opacity="0.25"/></linearGradient>
-    <linearGradient id="kfin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFB866" stop-opacity="0.8"/></linearGradient>
-    <radialGradient id="kshadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#022A2E" stop-opacity="0.55"/><stop offset="1" stop-color="#022A2E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="kbody" x1="0.9" y1="0.1" x2="0.1" y2="0.9"><stop offset="0" stop-color="#FF5A0E"/><stop offset="0.55" stop-color="#FF7E22"/><stop offset="1" stop-color="#FFA640"/></linearGradient>
+    <linearGradient id="ktail" x1="1" y1="0" x2="0" y2="0.6"><stop offset="0" stop-color="#FF9A30"/><stop offset="0.55" stop-color="#FFC24E"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="kfin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB05A" stop-opacity="0.95"/><stop offset="1" stop-color="#FFC77A" stop-opacity="0.55"/></linearGradient>
+    <radialGradient id="kshadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#022A2E" stop-opacity="0.5"/><stop offset="1" stop-color="#022A2E" stop-opacity="0"/></radialGradient>
   </defs>
-  <ellipse cx="54.5" cy="58" rx="13" ry="25" transform="rotate(14 54.5 58)" fill="url(#kshadow)"/>
-  <path d="M57.2 27 C55.6 19.5 58 12.5 64 8 C67.5 5.5 71.5 4.6 75.5 5.2 C70.5 8.6 66.4 13.8 63.6 20 C62.6 22.4 61.8 25 61.4 27.4 Z" fill="url(#ktail)"/>
-  <path d="M58.6 26.6 C58 20.5 60.6 14.6 65.4 10.6 C63.6 15.4 62.4 20.6 61.6 26.8 Z" fill="#FF8A2B" opacity="0.75"/>
-  <path d="M43.4 59.4 C37.6 58.4 33.6 61.6 32 67.2 C36.4 65.2 40 64 44 63.8 Z" fill="url(#kfin)"/>
-  <path d="M58.4 59.4 C64.2 58.4 68.2 61.6 69.8 67.2 C65.4 65.2 61.8 64 57.8 63.8 Z" fill="url(#kfin)"/>
-  <path d="M50 79 C43.4 79 40.8 72.6 41.2 64.6 C41.6 56.6 44.6 49.4 48.4 42.4 C51.6 36.6 55 31.6 57.4 26.2 L61.6 27 C60.4 32.6 59.6 38.6 59.6 44.6 C59.6 51.4 61.2 57.6 60.4 65 C59.6 73 56.4 79 50 79 Z" fill="url(#kbody)"/>
-  <path d="M51.6 45 C52.4 51 52 57 50.8 63" stroke="#FFD08A" stroke-opacity="0.5" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <ellipse cx="60" cy="50" rx="10" ry="27" transform="rotate(48 60 50)" fill="url(#kshadow)"/>
+  <path d="M53.4 55 C49.4 62 45 68.4 40 70 C33.6 72 26 63.6 19.2 55.2 C27.6 58.6 34.2 62.4 39.6 62.2 C43.8 62 46.8 58.6 49.4 54.4 Z" fill="url(#ktail)"/>
+  <path d="M62.6 40.2 C57.6 36.6 53.2 38.4 51 42 C55.2 42 59.2 42.4 62.8 43.6 Z" fill="url(#kfin)"/>
+  <path d="M71.4 44.6 C73.8 49.4 73 53.6 69.8 55.8 C69.6 51.8 68.6 48.6 67.2 46.4 Z" fill="url(#kfin)"/>
+  <path d="M74.6 25.4 C79.8 25.2 82.2 30.4 80 35.8 C77 43.6 66.6 51.8 56.6 58 C53.4 60 50.2 60 50.2 56.8 C50.8 51.4 57.8 43.6 63.8 35.6 C67.6 30.2 70.2 25.6 74.6 25.4 Z" fill="url(#kbody)"/>
+  
+  <circle cx="73.6" cy="28.4" r="0.9" fill="#3A1A06"/><circle cx="78.4" cy="31.8" r="0.9" fill="#3A1A06"/>
 </svg>
