@@ -14,7 +14,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  BrandMark,
+  BrandLockup,
   Button,
   DeepSurface,
   Text,
@@ -83,15 +83,10 @@ export function Sidebar({ destinations, onCreate }: SidebarProps) {
     >
       <DeepSurface radius="xl" sheen style={styles.panel}>
         <View style={styles.brand}>
-          <BrandMark size={44} />
-          <View>
-            <Text variant="title1" tone="onDeep" accessibilityLabel="Aquar.io">
-              Aquar<Text style={{ color: colors.energy }}>.</Text>io
-            </Text>
-            <Text variant="footnote" tone="onDeepSecondary">
-              Tudo importa.
-            </Text>
-          </View>
+          <BrandLockup height={52} />
+          <Text variant="footnote" tone="onDeepSecondary" style={styles.motto}>
+            Tudo importa.
+          </Text>
         </View>
 
         <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
@@ -297,13 +292,13 @@ const styles = StyleSheet.create({
   },
   notch: { position: 'absolute', right: 0 },
   brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
+    gap: 2,
     paddingHorizontal: spacing.xs,
     paddingTop: spacing.xs,
     paddingRight: spacing.lg,
   },
+  // Under the name, lined up with its letters (they start at 39% of the lockup's width).
+  motto: { marginLeft: Math.round(52 * (675 / 240) * 0.39) },
   // Room above the first item for the active piece's upper curve.
   scroll: { flex: 1, marginTop: spacing.sm },
   scrollContent: { flexGrow: 1, paddingTop: NOTCH + spacing.xs },
