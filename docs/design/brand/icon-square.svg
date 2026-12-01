@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="twater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C6A64"/><stop offset="0.55" stop-color="#075056"/><stop offset="1" stop-color="#053A40"/></linearGradient>
+    <linearGradient id="twave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3CC9A6" stop-opacity="0.65"/><stop offset="1" stop-color="#13A08A" stop-opacity="0.2"/></linearGradient>
+    <linearGradient id="twave2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4AD6B0" stop-opacity="0.7"/><stop offset="1" stop-color="#13A08A" stop-opacity="0.12"/></linearGradient>
+    <linearGradient id="tgloss" x1="0" y1="0" x2="0.6" y2="0.6"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="tclip"><rect width="100" height="100" /></clipPath>
+  </defs>
+  <g clip-path="url(#tclip)">
+    <rect width="100" height="100" fill="url(#twater)"/>
+    <path d="M-5 -5 L64 -5 C52 6 44 20 32 28 C20 36 8 36 -5 50 Z" fill="url(#twave)"/>
+    <path d="M-5 -5 L40 -5 C30 4 22 12 12 16 C5 19 -1 23 -5 28 Z" fill="#5FE0BD" opacity="0.18"/>
+    <path d="M105 46 C92 56 86 70 74 79 C62 88 46 91 34 105 L105 105 Z" fill="url(#twave2)"/>
+    <path d="M105 70 C96 78 90 88 80 94 C74 98 68 101 64 105 L105 105 Z" fill="#5FE0BD" opacity="0.18"/>
+    <path d="M-5 -5 L46 -5 C34 6 22 10 10 16 C4 19 -2 24 -5 30 Z" fill="url(#tgloss)"/>
+  </g>
+  
+
+  <defs>
+    <linearGradient id="kbody" x1="0.3" y1="1" x2="0.7" y2="0"><stop offset="0" stop-color="#FF4A0A"/><stop offset="0.5" stop-color="#FF7A1F"/><stop offset="1" stop-color="#FFB054"/></linearGradient>
+    <linearGradient id="ktail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF8A2B" stop-opacity="0.95"/><stop offset="1" stop-color="#FFC77A" stop-opacity="0.25"/></linearGradient>
+    <linearGradient id="kfin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFB866" stop-opacity="0.8"/></linearGradient>
+    <radialGradient id="kshadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#022A2E" stop-opacity="0.55"/><stop offset="1" stop-color="#022A2E" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="54.5" cy="58" rx="13" ry="25" transform="rotate(14 54.5 58)" fill="url(#kshadow)"/>
+  <path d="M57.2 27 C55.6 19.5 58 12.5 64 8 C67.5 5.5 71.5 4.6 75.5 5.2 C70.5 8.6 66.4 13.8 63.6 20 C62.6 22.4 61.8 25 61.4 27.4 Z" fill="url(#ktail)"/>
+  <path d="M58.6 26.6 C58 20.5 60.6 14.6 65.4 10.6 C63.6 15.4 62.4 20.6 61.6 26.8 Z" fill="#FF8A2B" opacity="0.75"/>
+  <path d="M43.4 59.4 C37.6 58.4 33.6 61.6 32 67.2 C36.4 65.2 40 64 44 63.8 Z" fill="url(#kfin)"/>
+  <path d="M58.4 59.4 C64.2 58.4 68.2 61.6 69.8 67.2 C65.4 65.2 61.8 64 57.8 63.8 Z" fill="url(#kfin)"/>
+  <path d="M50 79 C43.4 79 40.8 72.6 41.2 64.6 C41.6 56.6 44.6 49.4 48.4 42.4 C51.6 36.6 55 31.6 57.4 26.2 L61.6 27 C60.4 32.6 59.6 38.6 59.6 44.6 C59.6 51.4 61.2 57.6 60.4 65 C59.6 73 56.4 79 50 79 Z" fill="url(#kbody)"/>
+  <path d="M51.6 45 C52.4 51 52 57 50.8 63" stroke="#FFD08A" stroke-opacity="0.5" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+</svg>

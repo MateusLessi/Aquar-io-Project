@@ -13,6 +13,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import {
+  BrandMark,
+  brand,
   Button,
   RisingBubbles,
   Text,
@@ -139,13 +141,17 @@ export function WelcomeFlow({
           >
             {step === 0 ? (
               <View style={styles.hero}>
+                <View style={styles.mark}>
+                  <BrandMark size={96} />
+                </View>
                 <Text
                   variant="display"
                   tone="onDeep"
                   style={styles.center}
                   accessibilityRole="header"
+                  accessibilityLabel="Aquar.io"
                 >
-                  Aquar.io
+                  Aquar<Text style={{ color: brand.koiMid }}>.</Text>io
                 </Text>
                 <Text variant="headline" tone="onDeep" style={styles.center}>
                   Tudo importa.
@@ -539,6 +545,7 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: spacing.xl, paddingTop: 96, alignItems: 'center' },
   page: { width: '100%', maxWidth: 520, gap: spacing.md },
   hero: { marginTop: '30%', gap: spacing.md },
+  mark: { alignItems: 'center', marginBottom: spacing.sm },
   center: { textAlign: 'center' },
   title: { gap: spacing.xs, marginBottom: spacing.sm },
   titleSmall: { marginTop: spacing.lg },
