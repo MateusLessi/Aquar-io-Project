@@ -587,7 +587,7 @@ function DoneCard({ stats }: { stats: Stats }) {
   );
 }
 
-/** The month as a calendar, each day as strong as its plan was kept; all done in sand. */
+/** The month as a calendar, each day as strong as its plan was kept; all done in the highlight. */
 function MonthCard({ stats }: { stats: Stats }) {
   const { colors } = useTheme();
   const today = toDateKey(new Date());
@@ -677,12 +677,18 @@ function MonthCard({ stats }: { stats: Stats }) {
 function HabitsTable({ stats }: { stats: Stats }) {
   const { colors } = useTheme();
   const router = useRouter();
-  const wide = useBreakpoint() !== 'compact';
   const { data: habits = [] } = useHabits();
   const today = toDateKey(new Date());
+  // The streak column only when the card itself has room (beside another card on a tablet,
+  // it does not, and the names were cut to a letter).
+  const [width, setWidth] = useState(0);
+  const wide = width >= 440;
   return (
     <Card title="Hábitos" subtitle="Os dias planejados que foram feitos">
-      <View style={[styles.tr, styles.thead, { borderBottomColor: colors.separator }]}>
+      <View
+        onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+        style={[styles.tr, styles.thead, { borderBottomColor: colors.separator }]}
+      >
         <Text variant="caption" tone="tertiary" style={styles.colName}>
           Hábito
         </Text>
@@ -696,7 +702,7 @@ function HabitsTable({ stats }: { stats: Stats }) {
           %
         </Text>
         {wide ? (
-          <Text variant="caption" tone="tertiary" style={[styles.colNum, styles.num]}>
+          <Text variant="caption" tone="tertiary" style={[styles.colWide, styles.num]}>
             Seguidos
           </Text>
         ) : null}
@@ -755,7 +761,7 @@ function HabitsTable({ stats }: { stats: Stats }) {
               {h.due > 0 ? pct(h.done / h.due) : '—'}
             </Text>
             {wide ? (
-              <Text variant="footnote" tone="secondary" style={[styles.colNum, styles.num]}>
+              <Text variant="footnote" tone="secondary" style={[styles.colWide, styles.num]}>
                 {habit ? plural(habit.streak, 'dia', 'dias') : '—'}
               </Text>
             ) : null}
@@ -797,7 +803,7 @@ function RoutinesTable({ stats }: { stats: Stats }) {
         <Text variant="caption" tone="tertiary" style={styles.colName}>
           Rotina
         </Text>
-        <Text variant="caption" tone="tertiary" style={[styles.colNum, styles.num]}>
+        <Text variant="caption" tone="tertiary" style={[styles.colWide, styles.num]}>
           Completos
         </Text>
         <Text variant="caption" tone="tertiary" style={[styles.colNum, styles.num]}>
@@ -826,7 +832,7 @@ function RoutinesTable({ stats }: { stats: Stats }) {
                 </Text>
               ) : null}
             </View>
-            <Text variant="footnote" tone="secondary" style={[styles.colNum, styles.num]}>
+            <Text variant="footnote" tone="secondary" style={[styles.colWide, styles.num]}>
               {r.fullDays}/{r.days}
             </Text>
             <Text variant="footnote" tone="secondary" style={[styles.colNum, styles.num]}>
@@ -990,8 +996,9 @@ const styles = StyleSheet.create({
   num: { textAlign: 'right', fontVariant: ['tabular-nums'] },
   colName: { flex: 1.4, minWidth: 0 },
   nameCell: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  colStrip: { flex: 1.2 },
-  colNum: { width: 58 },
+  colStrip: { flex: 1.1 },
+  colNum: { width: 50 },
+  colWide: { width: 74 },
   colMeter: { width: 72, gap: 4, alignItems: 'flex-end' },
   thumb: {
     width: 32,

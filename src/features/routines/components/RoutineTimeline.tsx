@@ -117,7 +117,8 @@ function TimelineRow({
         style={({ pressed }) => [
           styles.card,
           {
-            // Fase 6: what is happening now is midnight green, marked in sand on the left.
+            // Fase 6: what is happening now sits on the selected graphite, marked on the left in
+            // the highlight color.
             backgroundColor: now ? colors.selected : colors.surfaceRaised,
             borderLeftWidth: now ? 4 : 0,
             borderLeftColor: colors.deepAccent,
@@ -132,7 +133,7 @@ function TimelineRow({
           style={styles.heading}
         >
           <View style={styles.cardHeader}>
-            <Text variant={now ? 'title2' : 'headline'} numberOfLines={1} style={styles.flex}>
+            <Text variant={now ? 'title2' : 'headline'} numberOfLines={1} style={styles.name}>
               {routine.name}
             </Text>
             <Text variant="footnote" tone="secondary">
@@ -200,7 +201,14 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   heading: { gap: spacing.xs },
-  cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  // In a narrow column the time goes under the name instead of cutting it to a letter.
+  cardHeader: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: spacing.sm,
+  },
+  name: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 96 },
   flex: { flex: 1 },
   items: { gap: spacing.sm, marginTop: spacing.sm },
   item: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

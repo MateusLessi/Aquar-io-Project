@@ -134,10 +134,9 @@ export function WeekRibbon({
                 style={[
                   styles.column,
                   {
-                    backgroundColor: today
-                      ? withAlpha(colors.accent, 0.12)
-                      : withAlpha(colors.textPrimary, 0.04),
-                    borderColor: today ? withAlpha(colors.accent, 0.5) : 'transparent',
+                    // Today in the highlight, like every "today" mark in the app.
+                    backgroundColor: withAlpha(colors.textPrimary, today ? 0.07 : 0.04),
+                    borderColor: today ? colors.deepAccent : 'transparent',
                   },
                 ]}
               >
@@ -161,7 +160,7 @@ export function WeekRibbon({
                   />
                 ) : null}
               </View>
-              <Text variant="caption" tone={today ? 'accent' : 'tertiary'}>
+              <Text variant="caption" tone={today ? 'deepAccent' : 'tertiary'}>
                 {LETTERS[date.getDay()]}
               </Text>
             </Pressable>

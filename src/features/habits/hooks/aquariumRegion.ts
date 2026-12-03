@@ -20,6 +20,15 @@ export const regionScenes: Partial<Record<ZoneId, ImageSourcePropType>> = {
 };
 
 /**
+ * The small pictures of the regions (Personalizar, the map, the new-region banner). The Lagoa's
+ * is a still of its drawing in code, so it no longer shows as a flat block of color.
+ */
+export const regionPreviews: Record<ZoneId, ImageSourcePropType> = {
+  lagoa: require('../assets/regions/lagoa-preview.webp'),
+  ...(regionScenes as Record<Exclude<ZoneId, 'lagoa'>, ImageSourcePropType>),
+};
+
+/**
  * The region the pond shows: the one chosen in Personalizar, or the latest reached (the theme's
  * zone, kept by the app shell from the points). Returns the setter too.
  */

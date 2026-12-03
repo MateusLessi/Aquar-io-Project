@@ -127,7 +127,7 @@ function Segmented<T extends string>({
               compact && styles.compact,
               // Narrow: less side room, so "Sistema" fits whole.
               narrow && styles.tight,
-              // Fase 6: what is chosen is midnight green, everywhere.
+              // Fase 6: what is chosen is the selected graphite, everywhere.
               selected && [
                 styles.selected,
                 { backgroundColor: colors.selected, shadowColor: colors.shadow },

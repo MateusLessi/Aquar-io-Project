@@ -49,7 +49,7 @@ export type ThemeColors = {
   deepAccentSoft: string;
   onDeepAccent: string;
   /**
-   * Selected: the chosen tab, segment or chip (Fase 6: midnight green, the same everywhere),
+   * Selected: the chosen tab, segment or chip (Fase 6, the kit in the dark: a lighter graphite, the same everywhere),
    * with its text.
    */
   selected: string;
@@ -123,7 +123,7 @@ export const appColors: ThemeColors = {
   accentPressed: '#7AD9CC',
   accentSoft: 'rgba(79, 201, 184, 0.12)',
   onAccent: '#0B2A2E',
-  focusRing: '#F4D47C',
+  focusRing: '#E6E8EA',
   priority: '#FF8A4C',
   success: '#6FD49B',
   warning: '#F4D47C',

@@ -226,7 +226,7 @@ export function Columns({
               <Text
                 key={`label-${i}`}
                 variant="caption"
-                tone={highlight === i ? 'accent' : 'tertiary'}
+                tone={highlight === i ? 'deepAccent' : 'tertiary'}
                 pointerEvents="none"
                 style={[styles.label, { left: left + i * slot + slot / 2 - 20 }]}
               >

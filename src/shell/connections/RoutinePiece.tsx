@@ -114,7 +114,7 @@ export function RoutinePiece({
       style={[
         styles.piece,
         {
-          // Fase 6: what is happening now is midnight green, marked in sand on the left.
+          // Fase 6: what is happening now sits on the selected graphite, marked on the left in the highlight.
           backgroundColor: now ? colors.selected : colors.surfaceRaised,
           borderWidth: 0,
           borderLeftWidth: now ? 4 : 0,

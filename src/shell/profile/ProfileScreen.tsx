@@ -9,12 +9,9 @@ import {
   Screen,
   Surface,
   Text,
-  listColors,
   radius,
   spacing,
   useTheme,
-  withAlpha,
-  type ListColorName,
 } from '@/design-system';
 import { ProfileHeader } from './ProfileHeader';
 import { ProfileShowcase } from './Showcase';
@@ -35,14 +32,12 @@ export function ProfileScreen() {
       <View style={styles.tiles}>
         <Tile
           icon={ChartColumn}
-          color="tide"
           title="Estatísticas"
           subtitle="Sua semana e seu mês"
           onPress={() => router.push('/stats')}
         />
         <Tile
           icon={Palette}
-          color="anemone"
           title="Personalizar"
           subtitle="Tema, cores e o seu jeito"
           onPress={() => router.push('/personalize')}
@@ -53,7 +48,7 @@ export function ProfileScreen() {
 
       <Surface>
         <ListItem
-          leading={<Settings size={22} color={colors.accent} />}
+          leading={<Settings size={22} color={colors.textSecondary} />}
           title="Ajustes"
           subtitle="Aparência, calendário, sons, lembretes, conta e dados"
           onPress={settings}
@@ -94,22 +89,19 @@ export function ProfileScreen() {
   );
 }
 
-/** A big shortcut with an icon on a tinted card. */
+/** A big shortcut: a plain card with its icon in a small well (Fase 6: no tints). */
 function Tile({
   icon: Icon,
-  color,
   title,
   subtitle,
   onPress,
 }: {
   icon: LucideIcon;
-  color: ListColorName;
   title: string;
   subtitle: string;
   onPress: () => void;
 }) {
-  const { colors, scheme } = useTheme();
-  const tone = listColors[color][scheme];
+  const { colors } = useTheme();
   return (
     <Pressable
       onPress={onPress}
@@ -118,13 +110,15 @@ function Tile({
       style={({ pressed }) => [
         styles.tile,
         {
-          backgroundColor: colors.surfaceRaised,
+          backgroundColor: pressed ? colors.surfacePressed : colors.surfaceRaised,
+          borderColor: colors.glassBorder,
           transform: [{ scale: pressed ? 0.97 : 1 }],
         },
       ]}
     >
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha(tone, 0.16) }]} />
-      <Icon size={26} color={tone} />
+      <View style={[styles.well, { backgroundColor: colors.surfacePressed }]}>
+        <Icon size={22} strokeWidth={1.9} color={colors.textPrimary} />
+      </View>
       <View>
         <Text variant="headline">{title}</Text>
         <Text variant="footnote" tone="secondary">
@@ -154,7 +148,16 @@ const styles = StyleSheet.create({
     borderRadius: radius.xl,
     padding: spacing.lg,
     justifyContent: 'space-between',
+    gap: spacing.md,
+    borderWidth: 1,
     overflow: 'hidden',
+  },
+  well: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   section: { gap: spacing.sm },
   sectionTitle: { marginLeft: spacing.xs },

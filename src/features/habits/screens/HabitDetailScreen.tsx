@@ -210,7 +210,7 @@ export function HabitDetailScreen({
 
 const STEP = 28;
 
-/** The stages in steps: the ones reached checked, the current one in sand, the rest ahead. */
+/** The stages in steps: the ones reached checked, the current one in the highlight, the rest ahead. */
 function Evolution({ habit }: { habit: HabitWithProgress }) {
   const { colors } = useTheme();
   const path = stagePath(habit.creature);
@@ -285,7 +285,7 @@ function Evolution({ habit }: { habit: HabitWithProgress }) {
   );
 }
 
-/** This week, day by day: done in midnight green, today ringed in sand, rest days dashed. */
+/** This week, day by day: done in the selected graphite, today ringed in the highlight, rest days dashed. */
 function ThisWeek({ habit, todayKey }: { habit: HabitWithProgress; todayKey: string }) {
   const { colors } = useTheme();
   const { weekStart } = useCalendarPrefs();

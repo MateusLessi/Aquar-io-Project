@@ -127,17 +127,19 @@ export function MonthView({ routines, todayKey, day, onDay, onOpen }: MonthViewP
                   wide && styles.wideCell,
                   {
                     backgroundColor: isChosen
-                      ? colors.accentSoft
+                      ? colors.selected
                       : pressed
                         ? colors.surfacePressed
                         : 'transparent',
-                    borderColor: isToday ? colors.accent : 'transparent',
+                    borderColor: isToday ? colors.deepAccent : 'transparent',
                   },
                 ]}
               >
                 <Text
                   variant={wide ? 'footnote' : 'body'}
-                  tone={isToday || isChosen ? 'accent' : key < todayKey ? 'tertiary' : 'primary'}
+                  tone={
+                    isToday ? 'deepAccent' : key < todayKey && !isChosen ? 'tertiary' : 'primary'
+                  }
                   style={wide && styles.wideNumber}
                 >
                   {date.getDate()}

@@ -468,10 +468,11 @@ function Scene({ step, width, height }: { step: number; width: number; height: n
       ) : null}
       <Drifter
         creature={step < 2 ? 'fish' : step < 4 ? 'turtle' : 'whale'}
-        top={height * 0.62}
+        top={height * (step === LAST ? 0.7 : 0.62)}
         width={width}
       />
-      {step >= 1 ? (
+      {/* The last page is a list to read: nothing swims across it. */}
+      {step >= 1 && step < LAST ? (
         <Drifter
           creature={step < 3 ? 'blowfish' : 'squid'}
           top={height * 0.3}
