@@ -39,7 +39,7 @@ Proposta visual: [design/proposals/fase-6-nova-linha.html](design/proposals/fase
     - 12c · Nível da criatura: XP (15 por dia previsto, 8 por dia de folga) e nível na tela da criatura, nos cartões e no Seu aquário; o estágio acompanha o nível.
     - 12d · Mapa e comemoração: a tela do mapa e o "Usar no meu lago".
 13. **Marca**: logo, ícone do app, tela de abertura.
-14. **Acesso para testes**: publicar a versão web (EAS Hosting ou outra hospedagem com os cabeçalhos de isolamento que o banco web exige) para outra IA e testadores verem o app. Só com autorização.
+14. **Acesso para testes** (feito, autorizado pelo proprietário): a versão web instalável no GitHub Pages, **https://mateuslessi.github.io/Aquar-io-Project/**, publicada sozinha depois de cada CI verde na `main` (fluxo **Publicar**). Os cabeçalhos de isolamento não são necessários: o banco web só usa as chamadas assíncronas do SQLite. Como instalar: [instalar.md](instalar.md).
 15. **Fechamento**: docs, testes, E2E, CI, por etapa.
 
 ## Em aberto
@@ -47,7 +47,6 @@ Proposta visual: [design/proposals/fase-6-nova-linha.html](design/proposals/fase
 - Os números das regiões (300, 1.000, 2.500, 5.500, 10.994 pontos) e a curva de XP: proposta, ajustar com o uso real.
 - Como mostrar o crescimento na arte vista de cima: proposta é tamanho + brilho (uma imagem por criatura).
 - Arte final das criaturas: hoje recortada da folha de referência; idealmente arquivos com fundo transparente em alta resolução.
-- Acesso web para outra IA: qual hospedagem e quem faz o login.
 
 ## Já feito nesta fase
 

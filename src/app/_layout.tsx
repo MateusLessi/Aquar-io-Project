@@ -102,19 +102,21 @@ function ThemedStack() {
 }
 
 /**
- * On the web, the database (SQLite in WebAssembly) needs a cross-origin isolated page. Inside
- * another site's frame (e.g. a hosting dashboard's preview) that is impossible, so say so.
+ * On the web, inside another site's frame (e.g. a hosting dashboard's preview), the browser may
+ * not give the app its own storage, so say so. (The database works on any page of its own: it
+ * only uses SQLite's async calls, which need no special headers.)
  */
-function webNotIsolated(): boolean {
-  return (
-    Platform.OS === 'web' &&
-    typeof globalThis !== 'undefined' &&
-    (globalThis as { crossOriginIsolated?: boolean }).crossOriginIsolated === false
-  );
+function webInFrame(): boolean {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
 }
 
 function StartupError({ onRetry }: { onRetry?: () => void }) {
-  const notIsolated = webNotIsolated();
+  const inFrame = webInFrame();
   return (
     <OceanBackground>
       <View style={styles.center}>
@@ -122,7 +124,7 @@ function StartupError({ onRetry }: { onRetry?: () => void }) {
           icon={CloudAlert}
           title="Não foi possível abrir seus dados"
           message={
-            notIsolated
+            inFrame
               ? 'Abra o Aquar.io numa aba própria, fora de pré-visualizações e de outros sites.'
               : 'Não deu para abrir o banco de dados. Seus dados continuam salvos.'
           }

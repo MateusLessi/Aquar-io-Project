@@ -25,8 +25,8 @@
       "favicon": "./assets/favicon.png",
       "name": "Aquar.io",
       "shortName": "Aquar.io",
-      "themeColor": "#161F25",
-      "backgroundColor": "#161F25"
+      "themeColor": "#0A0B0C",
+      "backgroundColor": "#0A0B0C"
     },
     "plugins": [
       "expo-router",
@@ -37,10 +37,10 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#06202A",
+          "backgroundColor": "#0A0B0C",
           "dark": {
             "image": "./assets/splash-icon.png",
-            "backgroundColor": "#06202A"
+            "backgroundColor": "#0A0B0C"
           }
         }
       ],
