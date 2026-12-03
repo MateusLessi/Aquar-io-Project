@@ -18,7 +18,7 @@
   .card div { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.055); }
   .card div:first-of-type { border-top: 0; }
   .card i { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px #4A5257; }
-  .dock { position: absolute; left: 14px; right: 14px; bottom: 20px; height: 96px; }
+  .dock { position: absolute; left: 14px; right: 14px; bottom: 20px; }
   .moves { display: grid; gap: 18px; margin-top: 4px; }
   .moves .dock { position: relative; left: 0; right: 0; bottom: 0; width: 362px; }
   .moves .frame { background: #08090A; border-radius: 24px; padding: 10px 14px 12px; width: 390px; outline: 8px solid rgba(255, 255, 255, 0.35); }
@@ -40,55 +40,50 @@
 
   // The bar: a rounded piece whose top edge dips around the active item, where a lit circle sits.
   function dock(active, theme) {
-    const W = 362, top = 32, H = 64, r = 16, R = 30, F = 10, pad = 24, FAB = 58, gap = 10;
+    // The bar is taller; the active circle sits low, near the bar's middle, inside a deep U-shaped
+    // opening with a gap all around it, so the bar never touches the circle.
+    const W = 362, top = 30, H = 72, r = 18, C = 24, GAP = 6, K = 10, pad = 30, FAB = 58, gap = 10;
+    const Rn = C + GAP;
     const BW = W - FAB - gap;
     const slot = (BW - pad * 2) / ITEMS.length;
     const at = (i) => pad + slot * i + slot / 2;
     const cx = at(active);
-    const depth = 28;
-    const d = `M ${r} ${top} H ${cx - R - F}
-      C ${cx - R + 2} ${top} ${cx - R + 2} ${top + depth} ${cx} ${top + depth}
-      C ${cx + R - 2} ${top + depth} ${cx + R - 2} ${top} ${cx + R + F} ${top}
+    const cy = top + 26;
+    const d = `M ${r} ${top} H ${cx - Rn - K}
+      Q ${cx - Rn} ${top} ${cx - Rn} ${top + K} V ${cy}
+      A ${Rn} ${Rn} 0 0 0 ${cx + Rn} ${cy} V ${top + K}
+      Q ${cx + Rn} ${top} ${cx + Rn + K} ${top}
       H ${BW - r} A ${r} ${r} 0 0 1 ${BW} ${top + r} V ${top + H - r} A ${r} ${r} 0 0 1 ${BW - r} ${top + H}
       H ${r} A ${r} ${r} 0 0 1 0 ${top + H - r} V ${top + r} A ${r} ${r} 0 0 1 ${r} ${top} Z`;
     const t = theme === 'light'
-      ? { a: '#F6F3EC', b: '#E4E0D6', edge: 'rgba(255,255,255,0.9)', line: 'rgba(0,0,0,0.06)', ink: '#3A4247', label: '#59626A', act: '#B84A08', shadow: 'rgba(0,0,0,0.55)' }
-      : { a: '#2A2E31', b: '#191B1D', edge: 'rgba(255,255,255,0.14)', line: 'rgba(255,255,255,0.08)', ink: '#BFC5C9', label: '#9AA1A6', act: '#FFB27A', shadow: 'rgba(0,0,0,0.7)' };
+      ? { a: '#F4F1EA', b: '#E6E2D9', line: 'rgba(0,0,0,0.06)', ink: '#3A4247', label: '#59626A', shadow: 'rgba(0,0,0,0.55)' }
+      : { a: '#272B2E', b: '#1B1E20', line: 'rgba(255,255,255,0.08)', ink: '#BFC5C9', label: '#9AA1A6', shadow: 'rgba(0,0,0,0.7)' };
     const id = `g${active}${theme}`;
-    let s = `<svg class="dock" viewBox="0 0 ${W} 96" width="${W}" height="96" style="overflow:visible">
+    let s = `<svg class="dock" viewBox="0 0 ${W} ${top + H}" width="${W}" height="${top + H}" style="overflow:visible">
       <defs>
-        <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.a}"/><stop offset="1" stop-color="${t.b}"/></linearGradient>
-        <linearGradient id="${id}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8F45"/><stop offset="1" stop-color="#E8580A"/></linearGradient>
-        <radialGradient id="${id}glow"><stop offset="0" stop-color="rgba(255,110,20,0.55)"/><stop offset="1" stop-color="rgba(255,110,20,0)"/></radialGradient>
         <filter id="${id}s" x="-20%" y="-60%" width="140%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="${t.shadow}"/></filter>
-        <filter id="${id}c" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="rgba(242,100,18,0.6)"/></filter>
+        <filter id="${id}c" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="rgba(0,0,0,0.45)"/></filter>
       </defs>
-      <path d="${d}" fill="url(#${id}b)" filter="url(#${id}s)"/>
-      <path d="${d}" fill="none" stroke="${t.line}"/>
-      <path d="M ${r} ${top + 0.5} H ${cx - R - F} M ${cx + R + F} ${top + 0.5} H ${BW - r}" stroke="${t.edge}" stroke-width="1"/>
-      <ellipse cx="${cx}" cy="${top + depth}" rx="44" ry="22" fill="url(#${id}glow)"/>`;
+      <path d="${d}" fill="${theme === 'light' ? t.a : t.b}" filter="url(#${id}s)"/>
+      <path d="${d}" fill="none" stroke="${t.line}"/>`;
     ITEMS.forEach(([k, label], i) => {
       const x = at(i);
       if (i === active) {
-        s += `<circle cx="${x}" cy="${top + 2}" r="23" fill="url(#${id}o)" filter="url(#${id}c)"/>
-          <circle cx="${x}" cy="${top + 2}" r="22.5" fill="none" stroke="rgba(255,220,190,0.45)"/>
-          ${icon(k, x, top + 2, 22, '#fff', 2)}
-          <text x="${x}" y="${top + depth + 24}" text-anchor="middle" font-size="11" font-weight="600" fill="${t.act}">${label}</text>`;
+        s += `<circle cx="${x}" cy="${cy}" r="${C}" fill="#F26A12" filter="url(#${id}c)"/>${icon(k, x, cy, 22, '#fff', 2)}`;
       } else {
-        s += `${icon(k, x, top + 24, 22, t.ink)}<text x="${x}" y="${top + 50}" text-anchor="middle" font-size="10.5" font-weight="500" fill="${t.label}">${label}</text>`;
+        s += `${icon(k, x, top + 28, 22, t.ink)}<text x="${x}" y="${top + 54}" text-anchor="middle" font-size="10.5" font-weight="500" fill="${t.label}">${label}</text>`;
       }
     });
-    const fx = BW + gap;
-    s += `<rect x="${fx}" y="${top + 3}" width="${FAB}" height="${FAB}" rx="18" fill="url(#${id}o)" filter="url(#${id}c)"/>
-      <rect x="${fx + 0.5}" y="${top + 3.5}" width="${FAB - 1}" height="${FAB - 1}" rx="17.5" fill="none" stroke="rgba(255,220,190,0.4)"/>
-      ${icon('plus', fx + FAB / 2, top + 3 + FAB / 2, 24, '#fff', 2)}</svg>`;
+    const fx = BW + gap, fy = top + (H - FAB) / 2;
+    s += `<rect x="${fx}" y="${fy}" width="${FAB}" height="${FAB}" rx="18" fill="#F26A12" filter="url(#${id}c)"/>
+      ${icon('plus', fx + FAB / 2, fy + FAB / 2, 24, '#fff', 2)}</svg>`;
     return s;
   }
   const content = `<div class="card"><b>Hoje</b><div><i></i>Estudar Eletrônica</div><div><i></i>Responder orientador</div><div><i></i>Comprar ração</div></div>`;
   const row = document.getElementById('row');
-  row.insertAdjacentHTML('beforeend', `<div><h3>D · Entalhe escuro</h3><p class="d">A barra em grafite mais claro que o fundo, com linha de luz em cima. O item ativo vira um círculo laranja aceso que se encaixa numa curva aberta na barra, com o nome embaixo.</p><div class="ph">${content}${dock(0, 'dark')}</div></div>`);
-  row.insertAdjacentHTML('beforeend', `<div><h3>E · Entalhe claro</h3><p class="d">A mesma ideia com a barra em marfim (a cor das letras da logo): ela salta do fundo preto e a curva mostra o fundo escuro por trás, como nas suas referências.</p><div class="ph">${content}${dock(0, 'light')}</div></div>`);
-  row.insertAdjacentHTML('beforeend', `<div><h3>O movimento</h3><p class="d">Ao trocar de aba, a curva e o círculo deslizam juntos até o novo item, com uma mola leve (sem movimento para quem pediu menos animação).</p><div class="moves">${[0, 1, 2].map((i) => `<div class="frame">${dock(i, 'dark')}</div>`).join('')}</div></div>`);
+  row.insertAdjacentHTML('beforeend', `<div><h3>D · Entalhe escuro</h3><p class="d">A barra em grafite. O item ativo é um círculo laranja que fica quase no meio da barra, dentro de uma entrada funda em U, com uma folga em volta: a barra não encosta nele.</p><div class="ph">${content}${dock(0, 'dark')}</div></div>`);
+  row.insertAdjacentHTML('beforeend', `<div><h3>E · Entalhe claro</h3><p class="d">A mesma ideia com a barra em marfim (a cor das letras da logo): ela salta do fundo preto, e a entrada mostra o escuro por trás, contornando o círculo.</p><div class="ph">${content}${dock(0, 'light')}</div></div>`);
+  row.insertAdjacentHTML('beforeend', `<div><h3>O movimento</h3><p class="d">Ao trocar de aba, a entrada e o círculo deslizam juntos até o novo item, com uma mola leve (sem movimento para quem pediu menos animação).</p><div class="moves">${[0, 1, 2].map((i) => `<div class="frame">${dock(i, 'dark')}</div>`).join('')}</div></div>`);
 </script>
 </body>
 </html>
