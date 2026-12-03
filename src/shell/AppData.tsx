@@ -20,7 +20,12 @@ import {
   type SettingsRepository,
 } from '@/core/settings/settingsRepository';
 import { SettingsContext } from '@/core/settings/useSetting';
-import { isZoneId, type AccessibilityChoices, type ZoneId } from '@/design-system';
+import {
+  isZoneId,
+  type AccentChoice,
+  type AccessibilityChoices,
+  type ZoneId,
+} from '@/design-system';
 import {
   createHabitsRepository,
   type HabitsRepository,
@@ -54,9 +59,12 @@ export type AppData = {
   textScale: number;
   /** The last depth zone seen, so the app opens in its colors before progress loads. */
   zone: ZoneId;
+  /** The highlight picked in Personalizar. */
+  accent: AccentChoice;
 };
 
 const ZONE_KEY = 'theme.zone';
+const ACCENT_KEY = 'theme.accent';
 
 /** Wires every module to the same database: the app's composition root. */
 export async function createAppData(
@@ -90,6 +98,8 @@ export async function createAppData(
   const textScale = TEXT_SCALES.includes(storedScale) ? storedScale : 1;
   const storedZone = await settings.get(ZONE_KEY);
   const zone: ZoneId = isZoneId(storedZone) ? storedZone : 'lagoa';
+  const storedAccent = await settings.get(ACCENT_KEY);
+  const accent: AccentChoice = storedAccent === 'agua' ? 'agua' : 'koi';
   return {
     db,
     account,
@@ -104,6 +114,7 @@ export async function createAppData(
     accessibility,
     textScale,
     zone,
+    accent,
   } satisfies AppData;
 }
 
@@ -185,3 +196,6 @@ export const saveTextScale = (data: AppData, scale: number) =>
   data.settings.set(TEXT_SCALE_KEY, String(scale));
 
 export const saveZone = (data: AppData, zone: ZoneId) => data.settings.set(ZONE_KEY, zone);
+
+export const saveAccent = (data: AppData, accent: AccentChoice) =>
+  data.settings.set(ACCENT_KEY, accent);

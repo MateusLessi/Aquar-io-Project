@@ -62,7 +62,7 @@ export function RegionPicker() {
                 wide ? styles.cardWide : styles.cardPhone,
                 {
                   backgroundColor: colors.surfaceRaised,
-                  borderColor: on ? colors.deepAccent : 'transparent',
+                  borderColor: on ? colors.energy : 'transparent',
                   opacity: reached ? (pressed ? 0.85 : 1) : 0.55,
                 },
               ]}

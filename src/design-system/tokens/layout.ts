@@ -26,8 +26,11 @@ export const touchTarget = 44;
 
 /** Sizes of the app chrome (navigation surfaces). */
 export const chrome = {
-  /** Floating tab bar on phones: tall enough to feel substantial and easy to hit. */
-  tabBarHeight: 72,
+  /**
+   * The tab bar on phones, from the top of the active tab's circle to the bar's bottom: a 64 pt
+   * bar with the circle rising 20 pt above it (Fase 6).
+   */
+  tabBarHeight: 84,
   /** Gap between the tab bar and the bottom safe area. */
   tabBarOffset: 12,
   /** Sidebar on tablets and desktop. */

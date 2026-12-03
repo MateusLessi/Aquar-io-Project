@@ -179,14 +179,17 @@ describe('Início (Fase 6)', () => {
   });
 });
 
-describe('App shell with large text', () => {
-  it('shows only the active tab name at normal sizes', async () => {
+describe('App shell tab bar (the circle in the opening)', () => {
+  it('names the other tabs and draws the active one as the circle', async () => {
     setWindowWidth(390, 1.0);
     await renderRouter(routes, { initialUrl: '/' });
-    expect(screen.queryByText('Aquário')).toBeNull();
+    expect(screen.getByText('Aquário')).toBeOnTheScreen();
+    // The active tab has no name of its own under the circle, but keeps its label for readers.
+    expect(screen.queryByText('Início')).toBeNull();
+    expect(screen.getByRole('tab', { name: 'Início' })).toBeSelected();
   });
 
-  it('shows every tab name when the OS text size is large', async () => {
+  it('keeps every other tab name with a large OS text size', async () => {
     setWindowWidth(390, 1.4);
     await renderRouter(routes, { initialUrl: '/' });
     expect(screen.getByText('Aquário')).toBeOnTheScreen();
@@ -614,6 +617,19 @@ describe('Enfeites (Fase 6)', () => {
     expect(screen.getByText('Recife de Coral · faltam 300 pontos')).toBeOnTheScreen();
     await fireEvent.press(lily);
     await waitFor(async () => expect(await data.settings.get('aquarium.ornaments')).toBe('lily'));
+  });
+});
+
+describe('Cor de destaque (Fase 6)', () => {
+  beforeEach(() => setWindowWidth(390));
+
+  it('switches the highlight between the koi orange and the sea green', async () => {
+    await renderRouter(routes, { initialUrl: '/personalize' });
+    const koi = await screen.findByRole('radio', { name: 'Laranja do koi' }, { timeout: 5000 });
+    expect(koi).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Verde-água' }));
+    expect(screen.getByRole('radio', { name: 'Verde-água' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Laranja do koi' })).not.toBeChecked();
   });
 });
 

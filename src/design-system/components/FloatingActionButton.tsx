@@ -38,7 +38,7 @@ export function FloatingActionButton({
       accessibilityState={{ disabled }}
       focusRadius={radius.lg}
       scaleTo={0.9}
-      style={[styles.shadow, { shadowColor: colors.energy }, disabled && styles.disabled]}
+      style={[styles.shadow, { shadowColor: colors.shadow }, disabled && styles.disabled]}
     >
       {({ pressed }) => (
         <View

@@ -53,7 +53,11 @@ export function DeepSurface({
         style={[
           StyleSheet.absoluteFill,
           styles.clip,
-          { ...round, borderColor: colors.deepBorder, borderWidth: highContrast ? 1 : 0 },
+          {
+            ...round,
+            borderColor: highContrast ? colors.border : colors.deepBorder,
+            borderWidth: 1,
+          },
         ]}
       >
         <Svg width="100%" height="100%" preserveAspectRatio="none">
@@ -74,7 +78,7 @@ export function DeepSurface({
           >
             <Defs>
               <LinearGradient id={sheenId} x1="0" y1="0" x2="0.6" y2="1">
-                <Stop offset="0" stopColor={colors.onDeep} stopOpacity={0.14} />
+                <Stop offset="0" stopColor={colors.onDeep} stopOpacity={0.05} />
                 <Stop offset="0.55" stopColor={colors.onDeep} stopOpacity={0.03} />
                 <Stop offset="1" stopColor={colors.onDeep} stopOpacity={0} />
               </LinearGradient>

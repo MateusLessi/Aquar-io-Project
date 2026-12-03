@@ -10,15 +10,12 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   BrandLockup,
   Button,
-  DeepSurface,
   Text,
-  panelColor,
   springs,
   chrome,
   haptics,
@@ -39,23 +36,19 @@ type SidebarProps = {
   onCreate: () => void;
 };
 
-const ITEM_HEIGHT = 48;
-/** The inward curves that join the active item to the content panel. */
-const NOTCH = 18;
+const ITEM_HEIGHT = 44;
 
 /**
- * Tablets in landscape and desktop: a floating deep-water card beside the content panel (Fase 5,
- * from the reference). The panel passes under the card, so its round corners show the panel's
- * color; the active item is a solid piece in that color that reaches into it, with inward
- * curves, and slides to the item you pick. The Aquarium opens its
- * sections right under it; "Agora" shows what is on and the habit of the moment; you sit at
- * the bottom, with the gear to Ajustes. The profile is reached from there, not from a tab.
+ * Tablets in landscape and desktop (Fase 6, the kit in the dark): a flat column on the
+ * near-black, beside the content panel. The active item is a graphite piece with a bar in the
+ * highlight color at its edge, and it slides to the item you pick. The Aquarium opens its
+ * sections right under it; "Agora" shows what is on and the habit of the moment; you sit at the
+ * bottom, with the gear to Ajustes. The profile is reached from there, not from a tab.
  */
 export function Sidebar({ destinations, onCreate }: SidebarProps) {
   const insets = useSafeAreaInsets();
   const { reduceMotion, colors } = useTheme();
-  const sectionLine = withAlpha(colors.onDeep, 0.25);
-  const piece = panelColor(colors);
+  const sectionLine = colors.separator;
   // Where each item sits, so the active piece can slide to it.
   const [rows, setRows] = useState<Record<string, number>>({});
   const [active, setActive] = useState<string | null>(null);
@@ -81,23 +74,23 @@ export function Sidebar({ destinations, onCreate }: SidebarProps) {
         { paddingTop: insets.top + spacing.md, paddingBottom: insets.bottom + spacing.md },
       ]}
     >
-      <DeepSurface radius="xl" sheen style={styles.panel}>
+      <View style={styles.panel}>
         <View style={styles.brand}>
-          <BrandLockup height={52} />
-          <Text variant="footnote" tone="onDeepSecondary" style={styles.motto}>
-            Tudo importa.
-          </Text>
+          <BrandLockup height={44} />
         </View>
 
         <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
           <View accessibilityRole="tablist" style={styles.items}>
-            {/* The active piece, under the items: the panel's color, reaching into it. */}
+            {/* The active piece, under the items: graphite, with the highlight at its edge. */}
             <Animated.View
               pointerEvents="none"
-              style={[styles.piece, { backgroundColor: piece }, pieceStyle]}
+              style={[
+                styles.piece,
+                { backgroundColor: colors.selected, borderColor: colors.glassBorder },
+                pieceStyle,
+              ]}
             >
-              <Notch color={piece} side="top" />
-              <Notch color={piece} side="bottom" />
+              <View style={[styles.edge, { backgroundColor: colors.energy }]} />
             </Animated.View>
             {destinations
               .filter((d) => d.name !== 'profile')
@@ -145,7 +138,7 @@ export function Sidebar({ destinations, onCreate }: SidebarProps) {
             <ProfileChip />
           </View>
         </ScrollView>
-      </DeepSurface>
+      </View>
     </View>
   );
 }
@@ -186,7 +179,7 @@ function SidebarItem({
       style={({ pressed }) => [
         styles.item,
         {
-          backgroundColor: !isFocused && pressed ? withAlpha(colors.onDeep, 0.08) : 'transparent',
+          backgroundColor: !isFocused && pressed ? withAlpha(colors.onDeep, 0.05) : 'transparent',
         },
         keyboardFocused && {
           outlineColor: colors.energy,
@@ -196,35 +189,14 @@ function SidebarItem({
       ]}
     >
       <Icon
-        size={22}
-        strokeWidth={isFocused ? 2.2 : 1.8}
-        color={isFocused ? colors.textPrimary : colors.onDeepSecondary}
+        size={20}
+        strokeWidth={isFocused ? 2.1 : 1.7}
+        color={isFocused ? colors.textPrimary : colors.textSecondary}
       />
-      {/* On the active piece (the panel's color), the panel's text color. */}
-      <Text variant={isFocused ? 'bodyStrong' : 'body'} tone={isFocused ? 'primary' : 'onDeep'}>
+      <Text variant={isFocused ? 'bodyStrong' : 'body'} tone={isFocused ? 'primary' : 'secondary'}>
         {label}
       </Text>
     </Pressable>
-  );
-}
-
-/**
- * An inward curve at the panel's edge, above or below the active piece: a square in the
- * piece's color minus a quarter circle, so the piece flows into the panel.
- */
-function Notch({ color, side }: { color: string; side: 'top' | 'bottom' }) {
-  const d =
-    side === 'top'
-      ? `M ${NOTCH} 0 L ${NOTCH} ${NOTCH} L 0 ${NOTCH} A ${NOTCH} ${NOTCH} 0 0 0 ${NOTCH} 0 Z`
-      : `M ${NOTCH} ${NOTCH} L ${NOTCH} 0 L 0 0 A ${NOTCH} ${NOTCH} 0 0 1 ${NOTCH} ${NOTCH} Z`;
-  return (
-    <Svg
-      width={NOTCH}
-      height={NOTCH}
-      style={[styles.notch, side === 'top' ? { top: -NOTCH } : { bottom: -NOTCH }]}
-    >
-      <Path d={d} fill={color} />
-    </Svg>
   );
 }
 
@@ -255,9 +227,9 @@ function SectionItem({
         styles.section,
         {
           backgroundColor: selected
-            ? withAlpha(colors.onDeep, 0.14)
+            ? colors.selected
             : pressed
-              ? withAlpha(colors.onDeep, 0.06)
+              ? withAlpha(colors.onDeep, 0.05)
               : 'transparent',
         },
       ]}
@@ -271,45 +243,39 @@ function SectionItem({
 }
 
 const styles = StyleSheet.create({
-  // Above the content panel, which passes under the card's right corners.
-  root: { width: chrome.sidebarWidth, paddingLeft: spacing.md, zIndex: 1 },
-  // A floating card, round on all corners. No padding on the right: the active piece reaches
-  // its edge, where the content panel (passing under the card) shows the same color.
-  panel: {
-    flex: 1,
-    paddingLeft: spacing.lg,
-    paddingTop: spacing.lg,
-    paddingBottom: spacing.md,
-  },
+  root: { width: chrome.sidebarWidth, paddingLeft: spacing.md },
+  panel: { flex: 1, paddingLeft: spacing.sm, paddingTop: spacing.lg, paddingBottom: spacing.sm },
   piece: {
     position: 'absolute',
     left: 0,
-    right: 0,
+    right: spacing.md,
     top: 0,
     height: ITEM_HEIGHT,
-    borderTopLeftRadius: radius.lg,
-    borderBottomLeftRadius: radius.lg,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    overflow: 'hidden',
   },
-  notch: { position: 'absolute', right: 0 },
-  brand: {
-    gap: 2,
-    paddingHorizontal: spacing.xs,
-    paddingTop: spacing.xs,
-    paddingRight: spacing.lg,
+  // The highlight: a thin bar at the piece's right edge.
+  edge: {
+    position: 'absolute',
+    right: 0,
+    top: 10,
+    bottom: 10,
+    width: 3,
+    borderTopLeftRadius: 2,
+    borderBottomLeftRadius: 2,
   },
-  // Under the name, lined up with its letters (they start at 39% of the lockup's width).
-  motto: { marginLeft: Math.round(52 * (675 / 240) * 0.39) },
-  // Room above the first item for the active piece's upper curve.
+  brand: { paddingHorizontal: spacing.sm, paddingBottom: spacing.md },
   scroll: { flex: 1, marginTop: spacing.sm },
-  scrollContent: { flexGrow: 1, paddingTop: NOTCH + spacing.xs },
-  items: { gap: spacing.xs },
+  scrollContent: { flexGrow: 1, paddingTop: spacing.xs },
+  items: { gap: 2 },
   sections: {
-    marginLeft: spacing.xl,
-    marginRight: spacing.lg,
+    marginLeft: spacing.lg,
+    marginRight: spacing.md,
     marginTop: spacing.xs,
     marginBottom: spacing.xs,
     paddingLeft: spacing.sm,
-    borderLeftWidth: 2,
+    borderLeftWidth: 1,
     gap: 2,
   },
   section: {
@@ -322,12 +288,12 @@ const styles = StyleSheet.create({
   },
   item: {
     height: ITEM_HEIGHT,
-    marginRight: spacing.lg,
-    borderRadius: radius.lg,
+    marginRight: spacing.md,
+    borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
   },
-  footer: { marginTop: 'auto', paddingTop: spacing.lg, paddingRight: spacing.lg, gap: spacing.md },
+  footer: { marginTop: 'auto', paddingTop: spacing.lg, paddingRight: spacing.md, gap: spacing.sm },
 });
