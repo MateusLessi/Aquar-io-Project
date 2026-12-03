@@ -42,13 +42,13 @@
   function dock(active, theme) {
     // The bar is taller; the active circle sits low, near the bar's middle, inside a deep U-shaped
     // opening with a gap all around it, so the bar never touches the circle.
-    const W = 362, top = 30, H = 72, r = 18, C = 24, GAP = 6, K = 10, pad = 30, FAB = 58, gap = 10;
+    const W = 362, top = 30, H = 64, r = 18, C = 24, GAP = 6, K = 8, pad = 30, FAB = 58, gap = 10;
     const Rn = C + GAP;
     const BW = W - FAB - gap;
     const slot = (BW - pad * 2) / ITEMS.length;
     const at = (i) => pad + slot * i + slot / 2;
     const cx = at(active);
-    const cy = top + 26;
+    const cy = top + K;
     const d = `M ${r} ${top} H ${cx - Rn - K}
       Q ${cx - Rn} ${top} ${cx - Rn} ${top + K} V ${cy}
       A ${Rn} ${Rn} 0 0 0 ${cx + Rn} ${cy} V ${top + K}
@@ -56,22 +56,22 @@
       H ${BW - r} A ${r} ${r} 0 0 1 ${BW} ${top + r} V ${top + H - r} A ${r} ${r} 0 0 1 ${BW - r} ${top + H}
       H ${r} A ${r} ${r} 0 0 1 0 ${top + H - r} V ${top + r} A ${r} ${r} 0 0 1 ${r} ${top} Z`;
     const t = theme === 'light'
-      ? { a: '#F4F1EA', b: '#E6E2D9', line: 'rgba(0,0,0,0.06)', ink: '#3A4247', label: '#59626A', shadow: 'rgba(0,0,0,0.55)' }
-      : { a: '#272B2E', b: '#1B1E20', line: 'rgba(255,255,255,0.08)', ink: '#BFC5C9', label: '#9AA1A6', shadow: 'rgba(0,0,0,0.7)' };
+      ? { fill: '#DCD8CF', line: 'rgba(0,0,0,0.08)', ink: '#2F363B', label: '#4D555B', shadow: 'rgba(0,0,0,0.55)' }
+      : { fill: '#363A3D', line: 'rgba(255,255,255,0.08)', ink: '#D2D7DA', label: '#B0B6BA', shadow: 'rgba(0,0,0,0.7)' };
     const id = `g${active}${theme}`;
     let s = `<svg class="dock" viewBox="0 0 ${W} ${top + H}" width="${W}" height="${top + H}" style="overflow:visible">
       <defs>
         <filter id="${id}s" x="-20%" y="-60%" width="140%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="${t.shadow}"/></filter>
         <filter id="${id}c" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="rgba(0,0,0,0.45)"/></filter>
       </defs>
-      <path d="${d}" fill="${theme === 'light' ? t.a : t.b}" filter="url(#${id}s)"/>
+      <path d="${d}" fill="${t.fill}" filter="url(#${id}s)"/>
       <path d="${d}" fill="none" stroke="${t.line}"/>`;
     ITEMS.forEach(([k, label], i) => {
       const x = at(i);
       if (i === active) {
         s += `<circle cx="${x}" cy="${cy}" r="${C}" fill="#F26A12" filter="url(#${id}c)"/>${icon(k, x, cy, 22, '#fff', 2)}`;
       } else {
-        s += `${icon(k, x, top + 28, 22, t.ink)}<text x="${x}" y="${top + 54}" text-anchor="middle" font-size="10.5" font-weight="500" fill="${t.label}">${label}</text>`;
+        s += `${icon(k, x, top + 25, 22, t.ink)}<text x="${x}" y="${top + 50}" text-anchor="middle" font-size="10.5" font-weight="500" fill="${t.label}">${label}</text>`;
       }
     });
     const fx = BW + gap, fy = top + (H - FAB) / 2;
@@ -81,8 +81,8 @@
   }
   const content = `<div class="card"><b>Hoje</b><div><i></i>Estudar Eletrônica</div><div><i></i>Responder orientador</div><div><i></i>Comprar ração</div></div>`;
   const row = document.getElementById('row');
-  row.insertAdjacentHTML('beforeend', `<div><h3>D · Entalhe escuro</h3><p class="d">A barra em grafite. O item ativo é um círculo laranja que fica quase no meio da barra, dentro de uma entrada funda em U, com uma folga em volta: a barra não encosta nele.</p><div class="ph">${content}${dock(0, 'dark')}</div></div>`);
-  row.insertAdjacentHTML('beforeend', `<div><h3>E · Entalhe claro</h3><p class="d">A mesma ideia com a barra em marfim (a cor das letras da logo): ela salta do fundo preto, e a entrada mostra o escuro por trás, contornando o círculo.</p><div class="ph">${content}${dock(0, 'light')}</div></div>`);
+  row.insertAdjacentHTML('beforeend', `<div><h3>D · Entalhe escuro</h3><p class="d">A barra em cinza, mais clara que o fundo. O círculo laranja fica com o centro na linha de cima da barra, e a barra o contorna por baixo com uma folga, sem encostar.</p><div class="ph">${content}${dock(0, 'dark')}</div></div>`);
+  row.insertAdjacentHTML('beforeend', `<div><h3>E · Entalhe claro</h3><p class="d">A mesma ideia com a barra em marfim escurecido: ela salta do fundo preto, e a folga mostra o escuro em volta do círculo.</p><div class="ph">${content}${dock(0, 'light')}</div></div>`);
   row.insertAdjacentHTML('beforeend', `<div><h3>O movimento</h3><p class="d">Ao trocar de aba, a entrada e o círculo deslizam juntos até o novo item, com uma mola leve (sem movimento para quem pediu menos animação).</p><div class="moves">${[0, 1, 2].map((i) => `<div class="frame">${dock(i, 'dark')}</div>`).join('')}</div></div>`);
 </script>
 </body>
