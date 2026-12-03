@@ -16,6 +16,10 @@
 | Layouts para celular, tablet, notebook e foldables; Modo Maré | ✓ [architecture.md](docs/architecture.md)                    |
 | Loja, assinaturas, social, família, treinos                   | Expansões — [roadmap.md](docs/roadmap.md)                    |
 
+## Usar agora
+
+**https://mateuslessi.github.io/Aquar-io-Project/** — a versão web instalável (iPhone, iPad, Android e computador), atualizada sozinha a cada mudança aprovada na `main`. Como pôr na tela inicial: [instalar.md](docs/instalar.md).
+
 ## Filosofia
 
 - **Útil** — ajuda de verdade a organizar a vida.

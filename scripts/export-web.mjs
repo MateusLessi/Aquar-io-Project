@@ -40,11 +40,13 @@ console.log(`Moved assets/node_modules to assets/vendor (${rewritten} files rewr
 
 // Home screen install (iPhone "Adicionar à Tela de Início", Android "Instalar app"): the
 // icon, the manifest and the language, which the default page template does not have.
+// Published under a sub-path (GitHub Pages), the links start with it: see app.config.js.
+const base = (process.env.WEB_BASE_URL ?? '').replace(/\/$/, '');
 const index = join(out, 'index.html');
 const head = [
-  '<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>',
-  '<link rel="manifest" href="/manifest.webmanifest"/>',
-  '<meta name="theme-color" content="#06202A"/>',
+  `<link rel="apple-touch-icon" href="${base}/apple-touch-icon.png"/>`,
+  `<link rel="manifest" href="${base}/manifest.webmanifest"/>`,
+  '<meta name="theme-color" content="#0A0B0C"/>',
   '<meta name="apple-mobile-web-app-capable" content="yes"/>',
   '<meta name="apple-mobile-web-app-title" content="Aquar.io"/>',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>',
@@ -57,3 +59,9 @@ if (!page.includes('rel="manifest"')) {
   );
   console.log('Added the home screen icon and manifest to index.html.');
 }
+
+// Static hosts without rewrites (GitHub Pages): any other address opens the app too, and the
+// folders starting with "_" (the app's code in _expo/) are served as they are.
+writeFileSync(join(out, '404.html'), readFileSync(index, 'utf8'));
+writeFileSync(join(out, '.nojekyll'), '');
+console.log('Added 404.html and .nojekyll for static hosts.');
