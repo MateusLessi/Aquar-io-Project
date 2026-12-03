@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Barra inferior</title>
+<style>
+  @font-face { font-family: J; font-weight: 400; src: url(../../../node_modules/@expo-google-fonts/plus-jakarta-sans/400Regular/PlusJakartaSans_400Regular.ttf); }
+  @font-face { font-family: J; font-weight: 500; src: url(../../../node_modules/@expo-google-fonts/plus-jakarta-sans/500Medium/PlusJakartaSans_500Medium.ttf); }
+  @font-face { font-family: J; font-weight: 600; src: url(../../../node_modules/@expo-google-fonts/plus-jakarta-sans/600SemiBold/PlusJakartaSans_600SemiBold.ttf); }
+  @font-face { font-family: J; font-weight: 700; src: url(../../../node_modules/@expo-google-fonts/plus-jakarta-sans/700Bold/PlusJakartaSans_700Bold.ttf); }
+  :root { --win: #08090A; --card: #121415; --raise: #1A1D1F; --line: rgba(255, 255, 255, 0.055); --ink: #ECEDEE; --ink2: #A3AAAF; --ink3: #5F676D; --koi: #F26A12; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: J, sans-serif; background: #DADCDC; padding: 50px; width: 1900px; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .row { display: flex; gap: 36px; }
+  .col h3 { font-size: 17px; color: #15191C; font-weight: 700; margin-bottom: 4px; }
+  .col p { font-size: 13px; color: #3B4246; line-height: 1.5; width: 390px; height: 60px; margin-bottom: 14px; }
+  svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ph { width: 390px; height: 330px; border-radius: 0 0 48px 48px; background: radial-gradient(420px 300px at 0% 0%, rgba(255, 255, 255, 0.03), transparent 70%), var(--win); position: relative; overflow: hidden; padding: 16px 18px; outline: 8px solid rgba(255, 255, 255, 0.35); }
+  .card { background: linear-gradient(180deg, #16191A, var(--card) 60%); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 14px 16px; }
+  .card b { font-size: 15px; font-weight: 600; }
+  .r { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .r:first-of-type { border-top: 0; }
+  .box { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px #4A5257; }
+  .tabs { position: absolute; left: 14px; right: 14px; bottom: 22px; display: flex; gap: 10px; align-items: center; }
+  .fab { width: 60px; height: 60px; border-radius: 18px; background: linear-gradient(180deg, #FF8233, #E8580A); display: grid; place-items: center; color: #fff; flex: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px rgba(242, 100, 18, 0.4); }
+  .bar { flex: 1; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: space-around; padding: 0 6px; position: relative; }
+  .it { height: 46px; border-radius: 12px; display: grid; place-items: center; align-content: center; gap: 3px; font-size: 10.5px; position: relative; }
+
+  /* 0 · today */
+  .v0 .bar { background: linear-gradient(180deg, rgba(24, 27, 29, 0.95), rgba(14, 16, 17, 0.95)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.6); border: 1px solid var(--line); }
+  .v0 .it { width: 64px; color: var(--ink3); } .v0 .it svg { width: 18px; height: 18px; }
+  .v0 .on { color: var(--ink); background: radial-gradient(50px 30px at 50% 100%, rgba(255, 110, 20, 0.35), transparent 80%), linear-gradient(180deg, #23272A, #191C1E); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+  .v0 .on svg { color: #FFB27A; }
+  .v0 .on::after { content: ''; position: absolute; bottom: -1px; left: 18px; right: 18px; height: 3px; border-radius: 2px; background: #FF8A3D; box-shadow: 0 0 6px #FF7A1F, 0 0 16px rgba(255, 110, 20, 0.9); }
+
+  /* A · lit bar: a lighter graphite piece, brighter items, the active one lit from below */
+  .vA .bar { background: linear-gradient(180deg, #24282B, #171A1C); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 -12px 30px rgba(8, 9, 10, 0.9), 0 12px 30px rgba(0, 0, 0, 0.7); }
+  .vA .it { width: 66px; color: #B4BBC0; font-weight: 500; }
+  .vA .on { color: #fff; background: radial-gradient(60px 36px at 50% 110%, rgba(255, 110, 20, 0.55), transparent 80%), linear-gradient(180deg, #2E3336, #222629); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.4); }
+  .vA .on svg { color: #FFB27A; filter: drop-shadow(0 0 6px rgba(255, 130, 50, 0.7)); }
+  .vA .on::after { content: ''; position: absolute; bottom: -2px; left: 16px; right: 16px; height: 3px; border-radius: 2px; background: #FF9A50; box-shadow: 0 0 6px #FF7A1F, 0 0 18px rgba(255, 110, 20, 1), 0 0 34px rgba(255, 110, 20, 0.6); }
+
+  /* B · icons alone, the active one opens with its name, lit orange */
+  .vB .bar { background: linear-gradient(180deg, #202427, #151719); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 -12px 30px rgba(8, 9, 10, 0.9), 0 12px 30px rgba(0, 0, 0, 0.7); justify-content: space-between; padding: 0 7px; }
+  .vB .it { width: 48px; color: #B4BBC0; }
+  .vB .on { width: auto; grid-auto-flow: column; gap: 8px; padding: 0 16px; font-size: 14px; font-weight: 600; color: #fff; background: linear-gradient(180deg, rgba(255, 130, 51, 0.32), rgba(232, 88, 10, 0.16)); box-shadow: inset 0 1px 0 rgba(255, 200, 160, 0.3), inset 0 0 0 1px rgba(255, 140, 70, 0.4), 0 0 18px rgba(255, 110, 20, 0.3); }
+  .vB .on svg { color: #FFB27A; }
+
+  /* C · glass band across the whole width, docked, with the light spilling up from the active item */
+  .vC .tabs { left: 0; right: 0; bottom: 0; gap: 0; padding: 10px 14px 24px; background: linear-gradient(180deg, rgba(26, 29, 31, 0.92), rgba(14, 16, 17, 0.98)); border-top: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 -16px 30px rgba(0, 0, 0, 0.6); backdrop-filter: blur(14px); }
+  .vC .bar { height: 56px; justify-content: space-between; }
+  .vC .it { width: 62px; color: #B4BBC0; font-weight: 500; }
+  .vC .on { color: #fff; }
+  .vC .on::before { content: ''; position: absolute; top: -11px; left: 6px; right: 6px; height: 3px; border-radius: 0 0 3px 3px; background: #FF9A50; box-shadow: 0 0 6px #FF7A1F, 0 0 16px rgba(255, 110, 20, 1); }
+  .vC .on::after { content: ''; position: absolute; top: -10px; left: -6px; right: -6px; height: 56px; background: radial-gradient(50% 70% at 50% 0%, rgba(255, 110, 20, 0.32), transparent); pointer-events: none; }
+  .vC .on svg { color: #FFB27A; }
+  .vC .fab { width: 52px; height: 52px; border-radius: 16px; margin-left: 6px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+</svg>
+<div class="row" id="row"></div>
+<template id="content">
+  <div class="card"><b>Hoje</b>
+    <div class="r" style="margin-top:6px"><span class="box"></span>Estudar Eletrônica</div>
+    <div class="r"><span class="box"></span>Responder orientador</div>
+    <div class="r"><span class="box"></span>Comprar ração</div>
+  </div>
+</template>
+<script>
+  const items = [['home', 'Início'], ['fish', 'Aquário'], ['chart', 'Estatísticas'], ['user', 'Perfil']];
+  const variants = [
+    ['v0', 'Hoje (v2)', 'A barra quase some no fundo: cinza escuro sobre preto, ícones apagados (#5F676D) e pequenos.'],
+    ['vA', 'A · Barra acesa', 'A mesma cápsula, num grafite mais claro, com linha de luz no topo e borda visível. Ícones e nomes claros; o item ativo aceso por baixo.'],
+    ['vB', 'B · Ativo com nome', 'Só ícones, maiores e claros; o item ativo se abre com o nome, num vidro laranja com borda acesa. A mais marcante.'],
+    ['vC', 'C · Faixa de vidro', 'Uma faixa encostada na borda, de lado a lado, com linha de luz em cima; a luz do item ativo desce do topo, como um holofote.'],
+  ];
+  const row = document.getElementById('row');
+  for (const [cls, title, text] of variants) {
+    const tabs = items.map(([icon, label], i) =>
+      `<div class="it${i === 0 ? ' on' : ''}"><svg class="i"><use href="#${icon}"/></svg>${cls === 'vB' && i !== 0 ? '' : label}</div>`).join('');
+    row.insertAdjacentHTML('beforeend', `<div class="col"><h3>${title}</h3><p>${text}</p>
+      <div class="ph ${cls}">${document.getElementById('content').innerHTML}
+      <div class="tabs"><div class="bar">${tabs}</div><div class="fab"><svg class="i" style="width:24px;height:24px"><use href="#plus"/></svg></div></div></div></div>`);
+  }
+</script>
+</body>
+</html>
