@@ -13,6 +13,8 @@ import { ReduceMotion, ReducedMotionConfig } from 'react-native-reanimated';
 
 import {
   appColors,
+  highlightColors,
+  type AccentChoice,
   breakpointForWidth,
   highContrastColors,
   zoneWater,
@@ -43,6 +45,9 @@ export type Theme = {
   /** The person's own choices; null follows the OS. */
   accessibility: AccessibilityChoices;
   setAccessibility: (key: keyof AccessibilityChoices, value: boolean | null) => void;
+  /** The highlight picked in Personalizar: the koi's orange or the creatures' sea green. */
+  accentChoice: AccentChoice;
+  setAccentChoice: (choice: AccentChoice) => void;
   /** Real backdrop blur is available on this platform. */
   supportsBlur: boolean;
 };
@@ -100,6 +105,8 @@ type ThemeProviderProps = {
   initialZone?: ZoneId;
   /** Called when the zone changes, so the app can open in the right colors next time. */
   onZoneChange?: (zone: ZoneId) => void;
+  initialAccent?: AccentChoice;
+  onAccentChange?: (choice: AccentChoice) => void;
 };
 
 export function ThemeProvider({
@@ -110,7 +117,18 @@ export function ThemeProvider({
   onTextScaleChange,
   initialZone = 'lagoa',
   onZoneChange,
+  initialAccent = 'koi',
+  onAccentChange,
 }: ThemeProviderProps) {
+  const [accentChoice, setAccentState] = useState<AccentChoice>(initialAccent);
+  const onAccentRef = useRef(onAccentChange);
+  useEffect(() => {
+    onAccentRef.current = onAccentChange;
+  });
+  const setAccentChoice = useCallback((choice: AccentChoice) => {
+    setAccentState(choice);
+    onAccentRef.current?.(choice);
+  }, []);
   const [accessibility, setAccessibilityState] = useState<AccessibilityChoices>({
     reduceMotion: initialAccessibility?.reduceMotion ?? null,
     reduceTransparency: initialAccessibility?.reduceTransparency ?? null,
@@ -160,8 +178,12 @@ export function ThemeProvider({
 
   const scheme: ColorScheme = 'dark';
   const colors = useMemo(
-    () => (highContrast ? { ...appColors, ...highContrastColors } : appColors),
-    [highContrast],
+    () => ({
+      ...appColors,
+      ...highlightColors[accentChoice],
+      ...(highContrast ? highContrastColors : {}),
+    }),
+    [highContrast, accentChoice],
   );
 
   const value = useMemo<Theme>(
@@ -178,6 +200,8 @@ export function ThemeProvider({
       setTextScale,
       accessibility,
       setAccessibility,
+      accentChoice,
+      setAccentChoice,
       // Android blur needs a BlurTargetView behind each glass surface; not worth it yet.
       // Firefox engines (Firefox, Floorp, LibreWolf…) draw backdrop blur slowly: no blur there.
       supportsBlur: Platform.OS === 'ios' || (Platform.OS === 'web' && !isGecko()),
@@ -194,6 +218,8 @@ export function ThemeProvider({
       setTextScale,
       accessibility,
       setAccessibility,
+      accentChoice,
+      setAccentChoice,
     ],
   );
 

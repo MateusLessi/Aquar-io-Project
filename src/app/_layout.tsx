@@ -11,6 +11,7 @@ import { appFonts, EmptyState, OceanBackground, ThemeProvider, useTheme } from '
 import {
   AppDataProvider,
   saveAccessibility,
+  saveAccent,
   saveTextScale,
   saveZone,
   useAppDataBootstrap,
@@ -55,6 +56,12 @@ export default function RootLayout() {
       onZoneChange={(zone) => {
         saveZone(boot.data, zone).catch((error: unknown) =>
           console.warn('Could not save the zone.', error),
+        );
+      }}
+      initialAccent={boot.data.accent}
+      onAccentChange={(accent) => {
+        saveAccent(boot.data, accent).catch((error: unknown) =>
+          console.warn('Could not save the highlight color.', error),
         );
       }}
       initialTextScale={boot.data.textScale}

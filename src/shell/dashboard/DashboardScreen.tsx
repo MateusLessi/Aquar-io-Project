@@ -222,7 +222,7 @@ export function DashboardScreen() {
           tank={tankTile(true)}
           tile={(id) =>
             id === tidesId ? (
-              <Tile key={id} label="Abrir estatísticas" onPress={go('/stats')} fill scroll>
+              <Tile key={id} label="Abrir estatísticas" onPress={go('/stats')}>
                 <TidesBox
                   todayKey={todayKey}
                   byDay={byDay}
@@ -303,7 +303,9 @@ function FitGrid({
             {tank}
           </Animated.View>
           {board.underTank ? (
-            <Animated.View entering={cascade(order++, reduceMotion)} style={styles.box}>
+            // Its own height (the week's bars and the day's line under them were cut before);
+            // the tank takes what is left of the column.
+            <Animated.View entering={cascade(order++, reduceMotion)} style={styles.boxShort}>
               {tile(board.underTank)}
             </Animated.View>
           ) : null}
@@ -360,6 +362,6 @@ const styles = StyleSheet.create({
   column: { flex: 1, flexBasis: 0, minWidth: 0, gap: spacing.lg },
   box: { flex: 1, flexBasis: 0, minHeight: 0 },
   boxShort: { flexGrow: 0, flexShrink: 0 },
-  // The tank keeps 60% of its column when the tides sit under it (room for the week's bars).
-  tankBox: { flex: 1.5, flexBasis: 0, minHeight: 0 },
+  // The tank fills its column above the tides box.
+  tankBox: { flex: 1, flexBasis: 0, minHeight: 0 },
 });

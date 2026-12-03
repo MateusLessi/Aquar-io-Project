@@ -20,7 +20,7 @@ import {
   withAlpha,
   zoneWater,
 } from '@/design-system';
-import { regionScenes, useAquariumRegion } from '@/features/habits/hooks/aquariumRegion';
+import { regionPreviews, useAquariumRegion } from '@/features/habits/hooks/aquariumRegion';
 
 import { useProgress } from '../progress/useProgress';
 
@@ -31,7 +31,7 @@ const NODE = 68;
 /**
  * The map of the regions (Fase 6, etapa 12d): the ocean seen from above, from the Lagoa down to
  * the Fossa das Marianas, with the trail between them. The regions reached are in color, the one
- * in the pond is ringed in sand, the others say how many points are left. A tap on a region
+ * in the pond is ringed in the highlight, the others say how many points are left. A tap on a region
  * shows it, and a region reached can go to the pond.
  */
 export function RegionsScreen() {
@@ -78,7 +78,7 @@ function Detail({
   inPond: boolean;
   onUse: () => void;
 }) {
-  const scene = isZoneId(zone.id) ? regionScenes[zone.id] : undefined;
+  const scene = isZoneId(zone.id) ? regionPreviews[zone.id] : undefined;
   const reached = total >= zone.from;
   return (
     <Surface style={styles.detail}>
@@ -171,7 +171,7 @@ function OceanMap({
           {ZONES.map((zone, i) => {
             const p = at(i);
             const reached = total >= zone.from;
-            const scene = isZoneId(zone.id) ? regionScenes[zone.id] : undefined;
+            const scene = isZoneId(zone.id) ? regionPreviews[zone.id] : undefined;
             const here = zone.id === inPond;
             const chosen = zone.id === selectedId;
             return (

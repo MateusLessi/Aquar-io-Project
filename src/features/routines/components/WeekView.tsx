@@ -198,12 +198,12 @@ function WideWeek({ days, ...props }: WeekViewProps & { days: string[] }) {
               onPress={() => props.onDay(key)}
               accessibilityRole="button"
               accessibilityLabel={dayLabel(key)}
-              style={[styles.colHead, today && { backgroundColor: colors.accentSoft }]}
+              style={[styles.colHead, today && { backgroundColor: colors.deepAccentSoft }]}
             >
-              <Text variant="caption" tone={today ? 'accent' : 'secondary'}>
+              <Text variant="caption" tone={today ? 'deepAccent' : 'secondary'}>
                 {DAY_SHORT[fromDateKey(key).getDay()]}
               </Text>
-              <Text variant="title2" tone={today ? 'accent' : 'primary'}>
+              <Text variant="title2" tone={today ? 'deepAccent' : 'primary'}>
                 {fromDateKey(key).getDate()}
               </Text>
             </Pressable>
@@ -286,14 +286,14 @@ function DayCarousel({ days, ...props }: WeekViewProps & { days: string[] }) {
                 styles.stripDay,
                 {
                   backgroundColor: selected ? colors.selected : colors.surfacePressed,
-                  borderColor: today && !selected ? colors.accent : 'transparent',
+                  borderColor: today && !selected ? colors.deepAccent : 'transparent',
                 },
               ]}
             >
               <Text variant="caption" tone={selected ? 'secondary' : 'tertiary'}>
                 {DAY_SHORT[fromDateKey(key).getDay()]}
               </Text>
-              {/* The chosen day: midnight green with its number in sand (Fase 6). */}
+              {/* The chosen day: the selected graphite with its number in the highlight (Fase 6). */}
               <Text variant="headline" style={selected ? { color: colors.deepAccent } : undefined}>
                 {fromDateKey(key).getDate()}
               </Text>
@@ -399,7 +399,7 @@ function DayColumn({
       style={[
         styles.column,
         { height: (hours.to - hours.from) * hour },
-        today && { backgroundColor: withAlpha(colors.accent, 0.06) },
+        today && { backgroundColor: withAlpha(colors.textPrimary, 0.03) },
       ]}
     >
       {lines.map((h) => (

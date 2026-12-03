@@ -5,7 +5,6 @@ import { Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  DeepSurface,
   Text,
   chrome,
   haptics,
@@ -23,9 +22,9 @@ type NavigationRailProps = {
 };
 
 /**
- * Tablets in portrait and unfolded foldables: a slim deep-water rail with icons and short
- * labels, leaving more room for content than the full sidebar. The active item is a
- * square in the panel's color, echoing the sidebar's solid piece.
+ * Tablets in portrait and unfolded foldables: a slim rail on the near-black, with icons and
+ * short labels, leaving more room for content than the full sidebar. The active item is a
+ * graphite square with a bar in the highlight color, like the sidebar's piece (Fase 6).
  */
 export function NavigationRail({ destinations, onCreate }: NavigationRailProps) {
   const insets = useSafeAreaInsets();
@@ -39,7 +38,7 @@ export function NavigationRail({ destinations, onCreate }: NavigationRailProps) 
         { paddingTop: insets.top + spacing.md, paddingBottom: insets.bottom + spacing.md },
       ]}
     >
-      <DeepSurface radius="xl" sheen style={styles.panel}>
+      <View style={styles.panel}>
         <Pressable
           onPress={onCreate}
           accessibilityRole="button"
@@ -71,7 +70,7 @@ export function NavigationRail({ destinations, onCreate }: NavigationRailProps) 
         >
           <Settings size={22} color={colors.onDeepSecondary} />
         </Pressable>
-      </DeepSurface>
+      </View>
     </View>
   );
 }
@@ -107,8 +106,8 @@ function RailItem({ icon: Icon, label, isFocused = false, onPress, ...rest }: Ra
       <View
         style={[
           styles.icon,
-          // The active item is a piece in the panel's color, like the sidebar's.
-          { backgroundColor: isFocused ? colors.surfaceBase : 'transparent' },
+          // The active item: a graphite piece with the highlight under it.
+          isFocused && { backgroundColor: colors.selected, borderColor: colors.glassBorder },
           keyboardFocused && {
             outlineColor: colors.energy,
             outlineWidth: 2,
@@ -119,12 +118,13 @@ function RailItem({ icon: Icon, label, isFocused = false, onPress, ...rest }: Ra
         <Icon
           size={24}
           strokeWidth={isFocused ? 2.2 : 1.8}
-          color={isFocused ? colors.textPrimary : colors.onDeepSecondary}
+          color={isFocused ? colors.textPrimary : colors.textSecondary}
         />
+        {isFocused ? <View style={[styles.edge, { backgroundColor: colors.energy }]} /> : null}
       </View>
       <Text
         variant="caption"
-        tone={isFocused ? 'onDeep' : 'onDeepSecondary'}
+        tone={isFocused ? 'primary' : 'secondary'}
         numberOfLines={1}
         adjustsFontSizeToFit
       >
@@ -157,8 +157,20 @@ const styles = StyleSheet.create({
   icon: {
     width: 48,
     height: 48,
-    borderRadius: radius.lg,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  edge: {
+    position: 'absolute',
+    bottom: 0,
+    left: 14,
+    right: 14,
+    height: 3,
+    borderTopLeftRadius: 2,
+    borderTopRightRadius: 2,
   },
 });

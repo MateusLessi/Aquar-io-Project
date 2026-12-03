@@ -14,7 +14,7 @@ import {
   useTheme,
   withAlpha,
 } from '@/design-system';
-import { regionScenes, useAquariumRegion } from '@/features/habits/hooks/aquariumRegion';
+import { regionPreviews, useAquariumRegion } from '@/features/habits/hooks/aquariumRegion';
 
 import { useProgress } from '../progress/useProgress';
 
@@ -43,7 +43,7 @@ export function RegionPicker() {
         {ZONES.map((zone) => {
           const reached = total >= zone.from;
           const on = zone.id === region;
-          const scene = isZoneId(zone.id) ? regionScenes[zone.id] : undefined;
+          const scene = isZoneId(zone.id) ? regionPreviews[zone.id] : undefined;
           return (
             <Pressable
               key={zone.id}
@@ -62,7 +62,7 @@ export function RegionPicker() {
                 wide ? styles.cardWide : styles.cardPhone,
                 {
                   backgroundColor: colors.surfaceRaised,
-                  borderColor: on ? colors.deepAccent : 'transparent',
+                  borderColor: on ? colors.energy : 'transparent',
                   opacity: reached ? (pressed ? 0.85 : 1) : 0.55,
                 },
               ]}

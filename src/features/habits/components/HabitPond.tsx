@@ -417,7 +417,7 @@ function Swimmer({
       ]}
     >
       {selected ? (
-        // The chosen one, ringed in sand (a circle: it turns with the creature unchanged).
+        // The chosen one, ringed in the highlight (a circle: it turns with the creature unchanged).
         <View
           style={[
             styles.ring,

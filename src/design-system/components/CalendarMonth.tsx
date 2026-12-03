@@ -83,14 +83,14 @@ export function CalendarMonth({ value, today, onChange, weekStart = 0 }: Calenda
                 <View
                   style={[
                     styles.day,
-                    selected && { backgroundColor: colors.accent },
+                    selected && { backgroundColor: colors.energy },
                     !selected && pressed && { backgroundColor: colors.surfacePressed },
-                    !selected && isToday && { borderColor: colors.accent, borderWidth: 1.5 },
+                    !selected && isToday && { borderColor: colors.deepAccent, borderWidth: 1.5 },
                   ]}
                 >
                   <Text
                     variant={selected || isToday ? 'bodyStrong' : 'body'}
-                    tone={selected ? 'onAccent' : isToday ? 'accent' : 'primary'}
+                    tone={selected ? 'onEnergy' : isToday ? 'deepAccent' : 'primary'}
                   >
                     {day}
                   </Text>

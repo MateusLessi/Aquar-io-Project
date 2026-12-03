@@ -15,6 +15,7 @@ import { StyleSheet, View } from 'react-native';
 import { ListItem, Screen, Surface, Text, radius, spacing, useTheme } from '@/design-system';
 
 import { AppearanceSettings } from '../settings/sections';
+import { AccentPicker } from './AccentPicker';
 import { OrnamentPicker } from './OrnamentPicker';
 import { RegionPicker } from './RegionPicker';
 
@@ -78,6 +79,10 @@ export function PersonalizeScreen() {
         <OrnamentPicker />
       </Section>
 
+      <Section title="Cor de destaque">
+        <AccentPicker />
+      </Section>
+
       <Section title="Aparência">
         <AppearanceSettings />
       </Section>
@@ -102,8 +107,7 @@ export function PersonalizeScreen() {
       <View style={styles.soon}>
         <Sparkles size={18} color={colors.textSecondary} />
         <Text variant="callout" tone="secondary" style={styles.flex}>
-          Em breve: o nível das criaturas e criaturas raras. Nada do que você usa hoje vai virar
-          pago.
+          Em breve: criaturas raras. Nada do que você usa hoje vai virar pago.
         </Text>
       </View>
 

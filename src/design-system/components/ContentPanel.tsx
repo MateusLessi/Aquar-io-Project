@@ -13,24 +13,30 @@ const PanelContext = createContext(false);
 /** Inside the content panel: screens draw no ocean of their own (the panel is the surface). */
 export const useInPanel = () => useContext(PanelContext);
 
-/** The panel's color: the active sidebar item takes it, so the two read as one piece. */
+/** The panel's color: a step above the near-black window. */
 export function panelColor(colors: ThemeColors): string {
-  return colors.surfaceBase;
+  return colors.panel;
 }
 
 /**
- * Wider screens (Fase 5): the content sits on one large rounded panel beside the glass
- * sidebar, in a solid tone of the theme, like the reference.
+ * Wider screens (Fase 6, the kit in the dark): the content sits on one large rounded panel
+ * beside the sidebar, a window inside the window with a hairline border.
  */
 export function ContentPanel({ children, style }: { children: ReactNode; style?: ViewStyle }) {
   const { colors } = useTheme();
   return (
-    <View style={[styles.panel, { backgroundColor: panelColor(colors) }, style]}>
+    <View
+      style={[
+        styles.panel,
+        { backgroundColor: panelColor(colors), borderColor: colors.glassBorder },
+        style,
+      ]}
+    >
       <PanelContext.Provider value>{children}</PanelContext.Provider>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: { flex: 1, borderRadius: PANEL_RADIUS, overflow: 'hidden' },
+  panel: { flex: 1, borderRadius: PANEL_RADIUS, borderWidth: 1, overflow: 'hidden' },
 });

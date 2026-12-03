@@ -318,7 +318,7 @@ export function HabitControl({
 
 /**
  * The week as seven small capsules, from the chosen first day: how full each day was, not only yes or no.
- * Today is ringed in sand, resting days are hatched and future days are faint.
+ * Today is ringed in the highlight, resting days are hatched and future days are faint.
  */
 export function WeekTide({
   week,

@@ -12,13 +12,10 @@ import {
   Surface,
   Text,
   TextInput,
-  listColors,
   radius,
   spacing,
   useBreakpoint,
   useTheme,
-  withAlpha,
-  type ListColorName,
 } from '@/design-system';
 
 import { useAccount } from '../Account';
@@ -39,36 +36,30 @@ import { CommunitySettings, PrivacySettings } from './community';
 import { searchSettings, type SettingEntry } from './search';
 
 const SECTIONS = {
-  appearance: { title: 'Aparência', icon: 'palette', color: 'anemone', render: AppearanceSettings },
+  appearance: { title: 'Aparência', icon: 'palette', render: AppearanceSettings },
   sounds: {
     title: 'Sons, toque e lembretes',
     icon: 'bell',
-    color: 'coral',
     render: SoundRemindersSettings,
   },
-  calendar: { title: 'Calendário', icon: 'calendar', color: 'tide', render: CalendarSettings },
-  home: { title: 'Início', icon: 'house', color: 'lagoon', render: HomeSettings },
-  game: { title: 'Hábitos e jogo', icon: 'shell', color: 'sand', render: GameSettings },
-  tide: { title: 'Modo Maré', icon: 'waves', color: 'tide', render: TideModeSettings },
+  calendar: { title: 'Calendário', icon: 'calendar', render: CalendarSettings },
+  home: { title: 'Início', icon: 'house', render: HomeSettings },
+  game: { title: 'Hábitos e jogo', icon: 'shell', render: GameSettings },
+  tide: { title: 'Modo Maré', icon: 'waves', render: TideModeSettings },
   accessibility: {
     title: 'Acessibilidade',
     icon: 'accessibility',
-    color: 'kelp',
     render: AccessibilitySettings,
   },
-  account: { title: 'Conta e dados', icon: 'cloud', color: 'lagoon', render: AccountDataSettings },
+  account: { title: 'Conta e dados', icon: 'cloud', render: AccountDataSettings },
   community: {
     title: 'Comunidade e feedback',
     icon: 'users',
-    color: 'anemone',
     render: CommunitySettings,
   },
-  privacy: { title: 'Privacidade', icon: 'lock', color: 'kelp', render: PrivacySettings },
-  about: { title: 'Sobre o Aquar.io', icon: 'info', color: 'sand', render: AboutSettings },
-} as const satisfies Record<
-  SettingEntry['section'],
-  { color: ListColorName } & Record<string, unknown>
->;
+  privacy: { title: 'Privacidade', icon: 'lock', render: PrivacySettings },
+  about: { title: 'Sobre o Aquar.io', icon: 'info', render: AboutSettings },
+} as const satisfies Record<SettingEntry['section'], Record<string, unknown>>;
 export type SettingsSection = keyof typeof SECTIONS;
 /** The ones people change most, on top (Checkpoint 076). */
 const MOST_USED: SettingsSection[] = ['appearance', 'sounds', 'calendar'];
@@ -237,13 +228,12 @@ function SectionList({
   );
 }
 
-/** The section's icon on a tint of its own color. */
+/** The section's icon in a small neutral well, like the side bar's (Fase 6: one highlight). */
 function SectionIcon({ id }: { id: SettingsSection }) {
-  const { scheme } = useTheme();
-  const tone = listColors[SECTIONS[id].color][scheme];
+  const { colors } = useTheme();
   return (
-    <View style={[styles.icon, { backgroundColor: withAlpha(tone, 0.2) }]}>
-      <Glyph name={SECTIONS[id].icon} size={20} color={tone} />
+    <View style={[styles.icon, { backgroundColor: colors.surfacePressed }]}>
+      <Glyph name={SECTIONS[id].icon} size={19} color={colors.textSecondary} />
     </View>
   );
 }

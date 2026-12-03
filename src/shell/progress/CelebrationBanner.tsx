@@ -18,7 +18,11 @@ import {
   springs,
   type ZoneId,
 } from '@/design-system';
-import { ornaments, regionScenes, useAquariumRegion } from '@/features/habits/hooks/aquariumRegion';
+import {
+  ornaments,
+  regionPreviews,
+  useAquariumRegion,
+} from '@/features/habits/hooks/aquariumRegion';
 
 const VISIBLE_MS = 4500;
 
@@ -76,7 +80,7 @@ export function CelebrationBanner({
 
 function NewRegion({ id, name, onDone }: { id: ZoneId; name: string; onDone: () => void }) {
   const [, setRegion] = useAquariumRegion();
-  const scene = regionScenes[id];
+  const scene = regionPreviews[id];
   const gift = ornaments.find((x) => x.region === id);
   return (
     <DeepSurface

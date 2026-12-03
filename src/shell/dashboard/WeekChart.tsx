@@ -98,7 +98,8 @@ export function WeekChart({
                   styles.track,
                   {
                     height: barHeight,
-                    backgroundColor: withAlpha(colors.accent, selected ? 0.16 : 0.08),
+                    // Empty track: a neutral groove, the colors are only for what was done.
+                    backgroundColor: withAlpha(colors.textPrimary, selected ? 0.1 : 0.05),
                     borderColor: isToday ? colors.energy : 'transparent',
                   },
                 ]}
@@ -117,7 +118,9 @@ export function WeekChart({
                     ) : null,
                   )}
                   {sum === 0 && height > 0 ? (
-                    <View style={{ flex: 1, backgroundColor: withAlpha(colors.accent, 0.6) }} />
+                    <View
+                      style={{ flex: 1, backgroundColor: withAlpha(colors.textPrimary, 0.35) }}
+                    />
                   ) : null}
                 </View>
               </View>

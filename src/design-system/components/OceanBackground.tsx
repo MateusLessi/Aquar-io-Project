@@ -77,7 +77,7 @@ function PlainBackground({
         </Svg>
       </View>
       {caustics ? (
-        <Caustics color={colors.caustic} opacity={scheme === 'dark' ? 0.06 : 0.11} />
+        <Caustics color={colors.caustic} opacity={scheme === 'dark' ? 0.035 : 0.11} />
       ) : null}
       {children}
     </View>

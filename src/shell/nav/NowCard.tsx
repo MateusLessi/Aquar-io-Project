@@ -38,7 +38,10 @@ export function NowCard() {
 
   return (
     <View
-      style={[styles.card, { backgroundColor: withAlpha(colors.deepAccent, 0.1) }]}
+      style={[
+        styles.card,
+        { backgroundColor: colors.surfaceRaised, borderColor: colors.glassBorder },
+      ]}
       accessibilityRole="summary"
     >
       <Text variant="overline" tone="onDeepSecondary">
@@ -143,8 +146,10 @@ function HabitLine({ habit, todayKey }: { habit: HabitWithProgress; todayKey: st
 }
 
 const styles = StyleSheet.create({
+  // A plain card like the rest of the side bar (Fase 6): the color is in its badges.
   card: {
     borderRadius: radius.lg,
+    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
   },

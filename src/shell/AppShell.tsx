@@ -8,7 +8,6 @@ import { useSetting } from '@/core/settings/useSetting';
 import {
   ChromeInsetsProvider,
   ContentPanel,
-  PANEL_RADIUS,
   OceanBackground,
   chrome,
   spacing,
@@ -142,9 +141,7 @@ function ShellLayout() {
                       },
                     ]}
                   >
-                    {/* The panel passes under the sidebar card by its corner radius, so the
-                        card's round corners show the panel's color behind them. */}
-                    <ContentPanel style={styles.underSidebar}>
+                    <ContentPanel>
                       <TabSlot style={styles.slot} />
                     </ContentPanel>
                   </View>
@@ -202,12 +199,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
   content: { flex: 1 },
   slot: { flexGrow: 1, flexShrink: 1, minHeight: 0 },
-  // Straight on the left: behind the card's round corners the panel is flush, not a second
-  // rounded card peeking out.
-  underSidebar: {
-    marginLeft: -PANEL_RADIUS,
-    paddingLeft: PANEL_RADIUS,
-    borderTopLeftRadius: 0,
-    borderBottomLeftRadius: 0,
-  },
 });
