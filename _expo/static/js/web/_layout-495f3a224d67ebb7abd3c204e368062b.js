@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]),n=r(d[1]),o=r(d[2]);function c(){const{colors:c}=(0,n.useTheme)();return(0,o.jsx)(t.Stack,{screenOptions:{headerShown:!1,contentStyle:{backgroundColor:c.surfaceBase}}})}},758,[825,827,6]);
