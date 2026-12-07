@@ -1,6 +1,6 @@
 import { ChevronLeft } from 'lucide-react-native';
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -20,8 +20,16 @@ import { Waterline } from './Waterline';
 
 /** Lets something inside a screen bring itself into view (a setting found by search). */
 export type ScreenScroll = {
-  /** Scrolls so that a point measured with `measureInWindow` sits near the top. */
-  revealWindowY: (windowY: number) => void;
+  /**
+   * Scrolls so that a point measured with `measureInWindow` sits near the top, under the
+   * sticky bar when the screen has one. With `edge: 'bottom'`, scrolls only as much as needed
+   * for the point to sit above the bottom bar (nothing when it already does), so what is above
+   * stays in view.
+   */
+  revealWindowY: (
+    windowY: number,
+    options?: { animated?: boolean; edge?: 'top' | 'bottom' },
+  ) => void;
 };
 const ScreenScrollContext = createContext<ScreenScroll | null>(null);
 export const useScreenScroll = () => useContext(ScreenScrollContext);
@@ -82,21 +90,31 @@ export function Screen({
   const chromeInsets = useChromeInsets();
   const scrollY = useSharedValue(0);
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
-  const reveal = useMemo<ScreenScroll>(
-    () => ({
-      revealWindowY: (windowY) => {
-        // Near the top, with a little air.
-        const target = scrollY.get() + windowY - (insets.top + spacing.lg);
-        scrollRef.current?.scrollTo({ y: Math.max(0, target), animated: true });
-      },
-    }),
-    [scrollY, scrollRef, insets.top],
-  );
-  // Where the sticky bar starts in the content, and where it stops on screen.
+  // Where the sticky bar starts in the content, how tall it is, and where it stops on screen.
   const [barY, setBarY] = useState(0);
+  const [barHeight, setBarHeight] = useState(0);
   const contentTop = insets.top + (titleHidden ? spacing.lg : spacing.xxl);
   // No bar over the content (it took too much room): the sticky bar stops at the very top.
   const stopAt = insets.top + spacing.sm;
+  const { height: windowHeight } = useWindowDimensions();
+  const reveal = useMemo<ScreenScroll>(
+    () => ({
+      revealWindowY: (windowY, options) => {
+        const animated = options?.animated ?? true;
+        if (options?.edge === 'bottom') {
+          const bottom = windowHeight - chromeInsets.bottom - spacing.lg;
+          if (windowY <= bottom) return;
+          scrollRef.current?.scrollTo({ y: scrollY.get() + windowY - bottom, animated });
+          return;
+        }
+        // Near the top with a little air, and not hidden under the sticky bar.
+        const top = barHeight > 0 ? stopAt + barHeight : insets.top;
+        const target = scrollY.get() + windowY - (top + spacing.lg);
+        scrollRef.current?.scrollTo({ y: Math.max(0, target), animated });
+      },
+    }),
+    [scrollY, scrollRef, insets.top, stopAt, barHeight, windowHeight, chromeInsets.bottom],
+  );
   const stickyStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: Math.max(0, scrollY.get() - (contentTop + barY - stopAt)) }],
   }));
@@ -153,7 +171,10 @@ export function Screen({
           )}
           {stickyBar ? (
             <Animated.View
-              onLayout={(e) => setBarY(e.nativeEvent.layout.y)}
+              onLayout={(e) => {
+                setBarY(e.nativeEvent.layout.y);
+                setBarHeight(e.nativeEvent.layout.height);
+              }}
               style={[styles.sticky, stickyStyle]}
             >
               {stickyBar}

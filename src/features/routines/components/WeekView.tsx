@@ -10,6 +10,7 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   type ScrollViewInstance,
+  type ViewInstance,
 } from 'react-native';
 
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
@@ -26,6 +27,7 @@ import {
   radius,
   spacing,
   useBreakpoint,
+  useScreenScroll,
   useTheme,
   withAlpha,
 } from '@/design-system';
@@ -257,6 +259,34 @@ function DayCarousel({ days, ...props }: WeekViewProps & { days: string[] }) {
     if (width > 0) scroller.current?.scrollTo({ x: index * width, animated: false });
   }, [index, width, week]);
 
+  // On opening, bring the hour that matters into view (now, or the day's first routine) with an
+  // hour of air below it: the grid starts early in the morning, so late in the day it sat below
+  // the screen. It scrolls only as much as needed, keeping the strip of days in view if it can.
+  const grid = useRef<ViewInstance>(null);
+  const screen = useScreenScroll();
+  const opened = useRef(false);
+  const timed = routinesOn(props.routines, props.day).filter((r) => !r.allDay);
+  const focusMinutes =
+    props.day === props.todayKey
+      ? props.nowMinutes
+      : timed.length > 0
+        ? Math.min(...timed.map((r) => toMinutes(r.start)))
+        : null;
+  useEffect(() => {
+    if (opened.current || width === 0 || !screen) return;
+    opened.current = true;
+    if (focusMinutes === null) return;
+    const below = Math.min(hours.to, focusMinutes / 60 + 1) - hours.from;
+    if (below <= 0) return;
+    // After the pages have laid out.
+    const timer = setTimeout(() => {
+      grid.current?.measureInWindow((_x, y) =>
+        screen.revealWindowY(y + below * hour, { edge: 'bottom' }),
+      );
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [width, screen, focusMinutes, hours.from, hours.to]);
+
   const onLayout = (e: LayoutChangeEvent) => {
     const next = Math.round(e.nativeEvent.layout.width);
     if (next !== width) setWidth(next);
@@ -330,7 +360,7 @@ function DayCarousel({ days, ...props }: WeekViewProps & { days: string[] }) {
             {days.map((key) => (
               <View key={key} style={{ width }}>
                 <AllDayChips routines={props.routines} dayKey={key} onOpen={props.onOpen} />
-                <View style={styles.page}>
+                <View ref={key === props.day ? grid : undefined} style={styles.page}>
                   <HourRail from={hours.from} to={hours.to} hour={hour} />
                   <DayColumn {...props} dayKey={key} hours={hours} hour={hour} done={done} />
                 </View>

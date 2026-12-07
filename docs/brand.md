@@ -1,5 +1,7 @@
 # Marca — Aquar.io
 
+> **Fase 6:** a marca atual é o **koi laranja visto de cima** (`logo.png`, `koi.png`, `lockup*.png`): ver [reformulacao.md](reformulacao.md), etapa 13. O que está abaixo é a primeira versão, guardada como histórico; o mascote não aparece mais no app (os estados vazios usam o koi da logo).
+
 **Status:** primeira versão (outubro de 2026), aprovada no checkpoint 032. As imagens são PNG gerados por IA. Quando a marca se firmar, o logotipo será redesenhado como vetor (SVG).
 
 ## Conceito
