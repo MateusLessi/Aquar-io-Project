@@ -116,16 +116,7 @@ export function WelcomeFlow({
         <View style={[styles.top, { paddingTop: insets.top + spacing.sm }]}>
           {step > 0 && step < LAST ? (
             <Button label="Pular" variant="ghost" onPress={onSkip} />
-          ) : (
-            <View />
-          )}
-          <Text
-            variant="caption"
-            tone="onDeepSecondary"
-            accessibilityLabel={`${depth.meters} metros de profundidade`}
-          >
-            {new Intl.NumberFormat('pt-BR').format(depth.meters)} m
-          </Text>
+          ) : null}
         </View>
 
         <ScrollView
@@ -530,7 +521,8 @@ const styles = StyleSheet.create({
     zIndex: 2,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    // "Pular" on the right, where people look for it (the depth in meters is gone).
+    justifyContent: 'flex-end',
     paddingHorizontal: spacing.lg,
   },
   content: { flexGrow: 1, paddingHorizontal: spacing.xl, paddingTop: 96, alignItems: 'center' },

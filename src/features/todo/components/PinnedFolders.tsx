@@ -78,7 +78,7 @@ function PinnedFolder({
   const total = folder.openCount + folder.doneCount;
 
   return (
-    <Card style={bare ? styles.bareCard : [styles.card, { borderColor: withAlpha(tone, 0.35) }]}>
+    <Card style={bare ? styles.bareCard : styles.card}>
       <Pressable
         onPress={() =>
           router.push({ pathname: '/aquarium/folders/[id]', params: { id: folder.id } })
@@ -87,7 +87,7 @@ function PinnedFolder({
         accessibilityLabel={`Pasta ${folder.name}: ${folder.openCount} pendentes. Abrir`}
         style={styles.head}
       >
-        <View style={[styles.badge, { backgroundColor: withAlpha(tone, 0.24) }]}>
+        <View style={[styles.badge, { backgroundColor: withAlpha(tone, 0.2) }]}>
           {folder.emoji ? (
             <Glyph name={folder.emoji} size={19} color={tone} />
           ) : (

@@ -10,8 +10,9 @@ const CARD_HEIGHT = 148;
 type ListCardProps = { list: TaskList; onPress: () => void; onLongPress?: () => void };
 
 /**
- * A list as a bold colored tile: the list's color fills the card, its emoji sits in a bubble
- * and the number of open tasks is the biggest thing on it.
+ * A list as a graphite tile, like the shortcuts on the profile: the list's color lives only in
+ * the icon bubble and a thin stripe on the left, and the number of open tasks is the biggest
+ * thing on it.
  */
 export function ListCard({ list, onPress, onLongPress }: ListCardProps) {
   const { colors, scheme } = useTheme();
@@ -32,22 +33,15 @@ export function ListCard({ list, onPress, onLongPress }: ListCardProps) {
       style={({ pressed }) => [
         styles.card,
         {
-          backgroundColor: colors.surfaceRaised,
-          borderColor: withAlpha(tone, 0.45),
+          backgroundColor: pressed ? colors.surfacePressed : colors.surfaceRaised,
+          borderColor: colors.glassBorder,
           transform: [{ scale: pressed ? 0.97 : 1 }],
         },
       ]}
     >
-      <View
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: withAlpha(tone, scheme === 'dark' ? 0.26 : 0.18) },
-        ]}
-      />
-      {/* A wave of the list's color along the bottom. */}
-      <View style={[styles.wave, { backgroundColor: withAlpha(tone, 0.22) }]} />
+      <View style={[styles.stripe, { backgroundColor: tone }]} />
       <View style={styles.top}>
-        <View style={[styles.badge, { backgroundColor: withAlpha(tone, 0.28) }]}>
+        <View style={[styles.badge, { backgroundColor: withAlpha(tone, 0.2) }]}>
           {list.emoji ? (
             <Glyph name={list.emoji} size={24} color={tone} />
           ) : (
@@ -55,11 +49,11 @@ export function ListCard({ list, onPress, onLongPress }: ListCardProps) {
           )}
         </View>
         {list.pendingCount > 0 ? (
-          <Text variant="title1" style={{ color: tone }}>
-            {list.pendingCount}
-          </Text>
+          <Text variant="title1">{list.pendingCount}</Text>
         ) : (
-          <Text variant="title2">✓</Text>
+          <Text variant="title2" tone="secondary">
+            ✓
+          </Text>
         )}
       </View>
       <View>
@@ -140,16 +134,14 @@ export function NewListCard({
         styles.newCard,
         {
           borderColor: colors.border,
-          backgroundColor: pressed ? colors.surfacePressed : colors.waterline,
+          backgroundColor: pressed ? colors.surfacePressed : 'transparent',
         },
       ]}
     >
-      <View style={[styles.badge, { backgroundColor: colors.accentSoft }]}>
-        <Plus size={24} color={colors.accent} strokeWidth={2.2} />
+      <View style={[styles.badge, { backgroundColor: colors.surfacePressed }]}>
+        <Plus size={24} color={colors.textPrimary} strokeWidth={2.2} />
       </View>
-      <Text variant="headline" tone="accent">
-        {label}
-      </Text>
+      <Text variant="headline">{label}</Text>
     </Pressable>
   );
 }
@@ -161,8 +153,12 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     justifyContent: 'space-between',
     overflow: 'hidden',
+    borderWidth: 1,
   },
-  newCard: {},
+  /** An empty slot waiting to be filled: dashed, with nothing behind it. */
+  newCard: { borderStyle: 'dashed' },
+  /** The list's color, as a thin edge on the left. */
+  stripe: { position: 'absolute', top: 0, bottom: 0, left: 0, width: 4 },
   badge: {
     width: 48,
     height: 48,
@@ -187,12 +183,4 @@ const styles = StyleSheet.create({
   },
   flex: { flex: 1 },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  wave: {
-    position: 'absolute',
-    left: -20,
-    right: -20,
-    bottom: -46,
-    height: 80,
-    borderRadius: 999,
-  },
 });

@@ -97,8 +97,8 @@ export function RoutineCard({ routine, onPress }: { routine: RoutineToday; onPre
       style={({ pressed }) => [
         styles.card,
         {
-          backgroundColor: colors.surfaceRaised,
-          borderColor: withAlpha(tone, 0.35),
+          backgroundColor: pressed ? colors.surfacePressed : colors.surfaceRaised,
+          borderColor: colors.glassBorder,
           transform: [{ scale: pressed ? 0.98 : 1 }],
         },
       ]}
@@ -152,17 +152,15 @@ function NewRoutineCard({ onPress }: { onPress: () => void }) {
         styles.newCard,
         {
           borderColor: colors.border,
-          backgroundColor: pressed ? colors.surfacePressed : colors.waterline,
+          backgroundColor: pressed ? colors.surfacePressed : 'transparent',
         },
       ]}
     >
-      <View style={[styles.badge, { backgroundColor: colors.accentSoft }]}>
-        <Plus size={24} color={colors.accent} />
+      <View style={[styles.badge, { backgroundColor: colors.surfacePressed }]}>
+        <Plus size={24} color={colors.textPrimary} />
       </View>
       <View style={styles.texts}>
-        <Text variant="headline" tone="accent">
-          Nova rotina
-        </Text>
+        <Text variant="headline">Nova rotina</Text>
         <Text variant="footnote" tone="secondary">
           Manhã, trabalho, academia…
         </Text>
@@ -182,9 +180,12 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     borderRadius: radius.xl,
     overflow: 'hidden',
+    borderWidth: 1,
   },
-  newCard: {},
-  stripe: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 5 },
+  /** An empty slot waiting to be filled: dashed, with nothing behind it. */
+  newCard: { borderStyle: 'dashed' },
+  /** The routine's color, as a thin edge on the left. */
+  stripe: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 4 },
   badge: {
     width: 52,
     height: 52,

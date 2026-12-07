@@ -40,8 +40,9 @@ function progressLabel(folder: FolderSummary): string {
 }
 
 /**
- * A folder as a glass block with its lists peeking out behind it, like stacked cards. The
- * ring shows how much of everything inside is done.
+ * A folder as a graphite block with its lists peeking out behind it, like stacked cards. The
+ * folder's color lives only in its tab, its icon and the ring, which shows how much of
+ * everything inside is done.
  */
 export function FolderCard({ folder, onPress, onLongPress }: FolderCardProps) {
   const { colors, scheme } = useTheme();
@@ -65,14 +66,14 @@ export function FolderCard({ folder, onPress, onLongPress }: FolderCardProps) {
         style={[
           styles.back,
           styles.backLeft,
-          { backgroundColor: withAlpha(tone, scheme === 'dark' ? 0.32 : 0.28) },
+          { backgroundColor: colors.surfacePressed, borderColor: colors.glassBorder },
         ]}
       />
       <View
         style={[
           styles.back,
           styles.backRight,
-          { backgroundColor: withAlpha(tone, scheme === 'dark' ? 0.5 : 0.42) },
+          { backgroundColor: colors.surfaceRaised, borderColor: colors.glassBorder },
         ]}
       />
       <View
@@ -80,17 +81,11 @@ export function FolderCard({ folder, onPress, onLongPress }: FolderCardProps) {
           styles.front,
           {
             backgroundColor: colors.surfaceRaised,
-            borderColor: withAlpha(tone, 0.5),
+            borderColor: colors.glassBorder,
             shadowColor: colors.shadow,
           },
         ]}
       >
-        <View
-          style={[
-            StyleSheet.absoluteFill,
-            { backgroundColor: withAlpha(tone, scheme === 'dark' ? 0.22 : 0.14) },
-          ]}
-        />
         <View style={[styles.tab, { backgroundColor: tone }]} />
         <View
           style={[
@@ -99,7 +94,7 @@ export function FolderCard({ folder, onPress, onLongPress }: FolderCardProps) {
           ]}
         />
         <View style={styles.head}>
-          <View style={[styles.badge, { backgroundColor: withAlpha(tone, 0.28) }]}>
+          <View style={[styles.badge, { backgroundColor: withAlpha(tone, 0.2) }]}>
             {folder.emoji ? (
               <Glyph name={folder.emoji} size={24} color={tone} />
             ) : (
@@ -212,7 +207,7 @@ export function ProgressRing({
 
 const styles = StyleSheet.create({
   root: { height: CARD_HEIGHT + 16, paddingTop: 16 },
-  back: { position: 'absolute', height: 60, borderRadius: radius.lg },
+  back: { position: 'absolute', height: 60, borderRadius: radius.lg, borderWidth: 1 },
   backLeft: { top: 2, left: 8, right: 16, transform: [{ rotate: '-4deg' }] },
   backRight: { top: 6, left: 20, right: 4, transform: [{ rotate: '3deg' }] },
   front: {
@@ -221,6 +216,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     justifyContent: 'space-between',
     overflow: 'hidden',
+    borderWidth: 1,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.25,
     shadowRadius: 16,

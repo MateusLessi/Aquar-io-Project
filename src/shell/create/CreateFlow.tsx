@@ -163,20 +163,16 @@ function ChoiceCard({
       style={({ pressed }) => [
         styles.card,
         {
-          backgroundColor: colors.surfaceRaised,
-          borderColor: withAlpha(tone, highlighted ? 0.9 : 0.35),
+          backgroundColor: pressed ? colors.surfacePressed : colors.surfaceRaised,
+          // The suggested kind (where the person came from) is ringed in the highlight.
+          borderColor: highlighted ? colors.deepAccent : colors.glassBorder,
           borderWidth: highlighted ? 2 : 1,
           transform: [{ scale: pressed ? 0.96 : 1 }],
         },
       ]}
     >
-      <View
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: withAlpha(tone, highlighted ? 0.2 : 0.1) },
-        ]}
-      />
-      <View style={[styles.icon, { backgroundColor: withAlpha(tone, 0.25) }]}>
+      <View style={[styles.stripe, { backgroundColor: tone }]} />
+      <View style={[styles.icon, { backgroundColor: withAlpha(tone, 0.2) }]}>
         <Icon size={28} color={tone} strokeWidth={2.2} />
       </View>
       <Text variant="title2">{label}</Text>
@@ -195,6 +191,8 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     overflow: 'hidden',
   },
+  /** The kind's color, as a thin edge on the left. */
+  stripe: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 4 },
   icon: {
     width: 52,
     height: 52,
